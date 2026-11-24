@@ -1,0 +1,194 @@
+/* ============================================================
+   DESIGN TOKENS — AyurVidya
+   Aesthetic: "Cosmic Ayurveda" (Godly, Celestial, Scholarly)
+   Palette:
+     #2a90b8 — Celestial Ocean / Cerulean Blue (Ākāśa & Jala)
+     #badeed — Ethereal Powder Blue (Soma / Celestial Mist)
+     #f56477 — Sacred Coral-Rose (Agni / Cosmic Fire)
+   Strictly NO gradients, solid surfaces, restrained shadows (max 2 types)
+   ============================================================ */
+
+:root {
+  /* ── Core Palette Requested ── */
+  --color-primary-base: #2a90b8; /* Core requested cerulean */
+  --color-powder-base:  #badeed; /* Core requested powder soft blue */
+  --color-accent-base:  #f56477; /* Core requested coral rose accent */
+
+  /* ── Primary Scale: Celestial Cerulean Blue (#2a90b8) ── */
+  --color-primary-950: #061821;
+  --color-primary-900: #0c2b3b;
+  --color-primary-800: #14435b;
+  --color-primary-700: #1b5e80;
+  --color-primary-600: #2a90b8; /* Hero Primary */
+  --color-primary-500: #43a4cb;
+  --color-primary-400: #6cb8d6;
+  --color-primary-300: #97cfe3;
+  --color-primary-200: #badeed; /* Powder Blue */
+  --color-primary-100: #dceef6;
+  --color-primary-50:  #edf7fb;
+
+  /* ── Powder / Ethereal Scale (#badeed) ── */
+  --color-powder-600: #6caec9;
+  --color-powder-400: #9ecde0;
+  --color-powder-300: #badeed; /* Base */
+  --color-powder-200: #cbe6f2;
+  --color-powder-100: #dff0f7;
+  --color-powder-50:  #f0f7fb;
+
+  /* ── Sacred Coral-Rose Scale (#f56477) ── */
+  --color-accent-950: #38070d;
+  --color-accent-900: #550f18;
+  --color-accent-800: #7e1726;
+  --color-accent-700: #aa2336;
+  --color-accent-600: #d23a4e;
+  --color-accent-500: #f56477; /* Hero Coral */
+  --color-accent-400: #f78595;
+  --color-accent-300: #faa5b2;
+  --color-accent-200: #fcc7cf;
+  --color-accent-100: #fde8eb;
+  --color-accent-50:  #fef5f6;
+
+  /* ── Cosmic Dark Slate Neutrals (Deep Astral Space) ── */
+  --color-neutral-950: #070c12; /* Deep astral void */
+  --color-neutral-900: #0e1620; /* Primary card surface */
+  --color-neutral-850: #141f2d; /* Elevated panel surface */
+  --color-neutral-800: #1b2839; /* Input / hover surface */
+  --color-neutral-700: #293a4f; /* Structure & frame borders */
+  --color-neutral-600: #3d526d; /* Muted boundaries */
+  --color-neutral-500: #627b99; /* Subtle labels */
+  --color-neutral-400: #8ba4c0; /* Secondary metadata text */
+  --color-neutral-300: #b2c6dc; /* Readable body on dark */
+  --color-neutral-200: #d0def0; /* High clarity text */
+  --color-neutral-100: #e8f0fa; /* Heading text */
+  --color-neutral-50:  #f4f8fd;
+  --color-neutral-0:   #ffffff;
+
+  /* ── Semantic System (Solid Colors Only) ── */
+  --color-success: #2a90b8; /* Celestial alignment */
+  --color-warning: #d99a2c; /* Classical caution */
+  --color-danger:  #f56477; /* Sacred alert / red flag */
+  --color-info:    #2a90b8;
+
+  /* ── Surfaces (Solid Architectural Planes, Strictly NO Gradients) ── */
+  --bg-page:           #070c12; /* Cosmic background */
+  --bg-surface:        #0e1620; /* Solid card surface */
+  --bg-surface-subtle: #141f2d; /* Solid elevated element */
+  --bg-elevated:       #182433; /* Dialogs / Modals / Popovers */
+  --bg-primary:        #2a90b8; /* Solid button primary */
+  --bg-primary-hover:  #1b5e80;
+  --bg-powder:         #142433; /* Dark powder tinted surface */
+  --bg-accent-subtle:  #251217; /* Solid dark coral tinted surface */
+
+  /* ── Text (WCAG AA & AAA contrast against #070c12 and #0e1620) ── */
+  --text-primary:   #e8f0fa; /* High-clarity starlight white-blue */
+  --text-secondary: #8ba4c0; /* Astral muted slate */
+  --text-tertiary:  #627b99; /* Deep subtle metadata */
+  --text-inverse:   #070c12; /* Dark text on bright buttons */
+  --text-accent:    #f56477; /* Coral emphasis */
+  --text-link:      #badeed; /* Ethereal link blue */
+  --text-heading:   #badeed; /* Celestial headings */
+  --text-sanskrit:  #badeed; /* Ancient Devanagari & IAST accents */
+
+  /* ── Borders (Clean 1px Solid Geometric Edges) ── */
+  --border-light:   #1b2938; /* Faint demarcation */
+  --border-default: #25374c; /* Standard boundary */
+  --border-strong:  #38506d; /* Focused boundary */
+  --border-primary: #2a90b8; /* Celestial active line */
+  --border-powder:  #badeed; /* Ethereal perimeter */
+  --border-accent:  #f56477; /* Sacred red-flag boundary */
+  --border-danger:  #f56477;
+
+  /* ── Typography ── */
+  --font-heading: 'Source Serif 4', 'Georgia', 'Times New Roman', serif;
+  --font-body:    'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    'Menlo', 'Consolas', 'Courier New', monospace;
+
+  /* Font Scale */
+  --text-display:  2.5rem;    /* 40px */
+  --text-h1:       1.875rem;  /* 30px */
+  --text-h2:       1.5rem;    /* 24px */
+  --text-h3:       1.25rem;   /* 20px */
+  --text-h4:       1.0625rem; /* 17px */
+
+  --text-lg:       1.125rem;  /* 18px */
+  --text-base:     1rem;      /* 16px */
+  --text-sm:       0.875rem;  /* 14px */
+  --text-xs:       0.8125rem; /* 13px */
+  --text-xxs:      0.75rem;   /* 12px */
+
+  /* Line Heights */
+  --leading-heading: 1.25;
+  --leading-tight:   1.35;
+  --leading-body:    1.65;
+  --leading-relaxed: 1.75;
+
+  /* Letter Spacing */
+  --tracking-tight:   -0.02em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.03em;
+  --tracking-wider:   0.06em;
+  --tracking-widest:  0.12em;
+
+  /* Font Weights */
+  --weight-light:     300;
+  --weight-regular:   400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+
+  /* ── Spacing Scale ── */
+  --space-1:   0.25rem;  /* 4px */
+  --space-2:   0.5rem;   /* 8px */
+  --space-3:   0.75rem;  /* 12px */
+  --space-4:   1rem;     /* 16px */
+  --space-5:   1.25rem;  /* 20px */
+  --space-6:   1.5rem;   /* 24px */
+  --space-8:   2rem;     /* 32px */
+  --space-10:  2.5rem;   /* 40px */
+  --space-12:  3rem;     /* 48px */
+  --space-16:  4rem;     /* 64px */
+  --space-20:  5rem;     /* 80px */
+  --space-24:  6rem;     /* 96px */
+
+  /* ── Layout ── */
+  --max-width-content: 72rem;   /* 1152px */
+  --max-width-reading: 44rem;   /* 704px */
+  --max-width-narrow:  36rem;   /* 576px */
+  --sidebar-width:     22rem;   /* 352px */
+
+  /* ── Radii ── */
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  8px;
+  --radius-pill: 9999px;
+
+  /* ── Transitions ── */
+  --transition-fast:   140ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base:   240ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-slow:   380ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* ── Box Shadows (EXACTLY 2 element types per user requirement) ── */
+  /* Type 1: Focus rings for interactive accessibility */
+  --focus-ring: 0 0 0 3px rgba(42, 144, 184, 0.5);
+  --focus-ring-accent: 0 0 0 3px rgba(245, 100, 119, 0.5);
+
+  /* Type 2: Floating Toasts / Modal Dialogs only (Cards, Buttons, Tables have NONE) */
+  --shadow-modal: 0 16px 40px rgba(0, 0, 0, 0.7);
+  --shadow-card: none;
+}
+
+/* ── Accessible Reduced Motion Preference ── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms !important;
+    --transition-base: 0ms !important;
+    --transition-slow: 0ms !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-11-22T09:10:41.227607",
+  "queries_evaluated": 10,
+  "k": 5,
+  "methods": {
+    "keyword": {
+      "Precision@5": 0.4,
+      "Recall@5": 0.558,
+      "MRR": 0.783,
+      "SourceAttributionAccuracy": 1.0,
+      "QuantityFidelity": 1.0,
+      "UnsupportedClaimRate": 0.0
+    },
+    "semantic": {
+      "Precision@5": 0.4,
+      "Recall@5": 0.55,
+      "MRR": 0.72,
+      "SourceAttributionAccuracy": 1.0,
+      "QuantityFidelity": 1.0,
+      "UnsupportedClaimRate": 0.0
+    },
+    "hybrid": {
+      "Precision@5": 0.46,
+      "Recall@5": 0.642,
+      "MRR": 0.783,
+      "SourceAttributionAccuracy": 1.0,
+      "QuantityFidelity": 1.0,
+      "UnsupportedClaimRate": 0.0
+    }
+  }
+}

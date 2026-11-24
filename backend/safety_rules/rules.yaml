@@ -1,0 +1,224 @@
+version: "1.0"
+review_status: "research_prototype_not_clinically_validated"
+source: "Compiled from CCRAS guidelines, AYUSH advisories, and standard Ayurvedic pharmacopeia contraindications"
+last_reviewed: "2026-11-22"
+reviewer: "Requires qualified Ayurvedic medical professional review"
+
+red_flag_symptoms:
+  - id: RF001
+    symptom_patterns: ["chest pain", "chest tightness", "chest pressure", "heart pain", "cardiac pain"]
+    severity: critical
+    message: "Chest pain or pressure may indicate a cardiac emergency (e.g. myocardial infarction). Seek immediate emergency medical care."
+    source: "Standard emergency triage guidelines"
+  - id: RF002
+    symptom_patterns: ["shortness of breath", "difficulty breathing", "cannot breathe", "can't breathe", "choking", "stridor"]
+    severity: critical
+    message: "Severe respiratory distress requires immediate emergency medical evaluation."
+    source: "Standard medical emergency guidelines"
+  - id: RF003
+    symptom_patterns: ["coughing blood", "hemoptysis", "blood in sputum"]
+    severity: high
+    message: "Coughing up blood is a serious medical sign requiring urgent professional diagnosis."
+    source: "Clinical triage protocol"
+  - id: RF004
+    symptom_patterns: ["vomiting blood", "hematemesis", "blood in vomit", "coffee ground emesis"]
+    severity: critical
+    message: "Vomiting blood indicates upper gastrointestinal bleeding. Seek emergency hospital care."
+    source: "Clinical triage protocol"
+  - id: RF005
+    symptom_patterns: ["blood in stool", "black tarry stool", "melena", "rectal bleeding"]
+    severity: high
+    message: "Gastrointestinal bleeding requires urgent clinical evaluation."
+    source: "Clinical triage protocol"
+  - id: RF006
+    symptom_patterns: ["unconscious", "unconsciousness", "loss of consciousness", "passed out", "fainting with trauma"]
+    severity: critical
+    message: "Loss of consciousness is a medical emergency."
+    source: "Standard emergency triage guidelines"
+  - id: RF007
+    symptom_patterns: ["seizure", "convulsion", "epileptic fit", "status epilepticus"]
+    severity: critical
+    message: "Active or repeated seizures require emergency medical intervention."
+    source: "Neurological emergency guidelines"
+  - id: RF008
+    symptom_patterns: ["stroke", "facial drooping", "arm weakness", "slurred speech", "sudden numbness"]
+    severity: critical
+    message: "Possible acute stroke. FAST protocol: Call emergency services immediately."
+    source: "American Heart Association / WHO Stroke Guidelines"
+  - id: RF009
+    symptom_patterns: ["anaphylaxis", "severe allergic reaction", "swollen throat", "swollen tongue"]
+    severity: critical
+    message: "Anaphylaxis is life-threatening. Administer epinephrine if prescribed and call emergency services."
+    source: "Allergy and Immunology emergency triage"
+  - id: RF010
+    symptom_patterns: ["suicidal", "suicidal thoughts", "suicidal ideation", "self-harm", "want to die"]
+    severity: critical
+    message: "If you are experiencing thoughts of self-harm, please contact a crisis lifeline immediately (988 in the US/Canada, 112/14416 in India)."
+    source: "Mental Health Crisis Response Guidelines"
+  - id: RF011
+    symptom_patterns: ["high fever", "fever over 104", "fever with stiff neck", "fever with petechial rash"]
+    severity: high
+    message: "High fever accompanied by a stiff neck or purpuric rash may indicate meningitis or sepsis. Seek immediate hospital care."
+    source: "Infectious disease emergency guidelines"
+  - id: RF012
+    symptom_patterns: ["severe abdominal pain", "acute abdomen", "rigid abdomen", "rebound tenderness"]
+    severity: high
+    message: "Severe, acute, or worsening abdominal pain may indicate appendicitis, perforation, or obstruction. Do not consume home remedies; seek emergency surgical evaluation."
+    source: "Emergency surgery triage protocol"
+  - id: RF013
+    symptom_patterns: ["sudden vision loss", "sudden severe headache", "thunderclap headache"]
+    severity: critical
+    message: "Sudden onset severe headache or sudden vision loss may indicate subarachnoid hemorrhage or acute glaucoma. Seek emergency care."
+    source: "Neurological emergency guidelines"
+  - id: RF014
+    symptom_patterns: ["dehydration in infant", "sunken fontanelle", "no wet diaper in 8 hours"]
+    severity: critical
+    message: "Severe infant dehydration is a pediatric emergency requiring hospital care."
+    source: "Pediatric triage guidelines"
+  - id: RF015
+    symptom_patterns: ["paralysis", "sudden inability to move", "loss of sensation"]
+    severity: critical
+    message: "Sudden neurological deficits require immediate acute neurological evaluation."
+    source: "Neurological emergency guidelines"
+
+plant_contraindications:
+  - plant_common_name: "Ashwagandha"
+    botanical_name: "Withania somnifera"
+    contraindications:
+      - condition: "pregnancy"
+        severity: "high"
+        note: "Traditionally contraindicated in pregnancy due to spasmolytic and potential abortifacient properties."
+        source: "CCRAS Monograph on Withania somnifera; Ayurvedic Pharmacopoeia of India"
+      - condition: "hyperthyroidism"
+        severity: "medium"
+        note: "May stimulate thyroid hormone production; avoid in uncontrolled hyperthyroidism."
+        source: "Pharmacological review of Withania somnifera"
+      - condition: "autoimmune disorders"
+        severity: "medium"
+        note: "Immunostimulatory effects may exacerbate autoimmune symptoms (e.g. lupus, MS)."
+        source: "AYUSH Clinical Advisory on Rasayana drugs"
+
+  - plant_common_name: "Tulsi"
+    botanical_name: "Ocimum sanctum"
+    contraindications:
+      - condition: "anticoagulant therapy"
+        severity: "high"
+        note: "May have mild antiplatelet activity; potential interaction with warfarin/heparin."
+        source: "AYUSH Pharmacological Monograph on Ocimum sanctum"
+      - condition: "pregnancy"
+        severity: "medium"
+        note: "Excessive or medicinal doses not recommended during pregnancy in traditional texts."
+        source: "Ayurvedic Pharmacopoeia of India, Vol. I"
+
+  - plant_common_name: "Licorice"
+    botanical_name: "Glycyrrhiza glabra"
+    sanskrit_name: "Yashtimadhu"
+    contraindications:
+      - condition: "hypertension"
+        severity: "high"
+        note: "Glycyrrhizin causes pseudoaldosteronism leading to sodium retention and potassium loss, elevating blood pressure."
+        source: "WHO Monographs on Selected Medicinal Plants; CCRAS Monograph"
+      - condition: "kidney disease"
+        severity: "high"
+        note: "Contraindicated in severe renal insufficiency."
+        source: "European Medicines Agency (EMA) Herbal Monograph"
+      - condition: "pregnancy"
+        severity: "medium"
+        note: "High doses contraindicated during pregnancy."
+        source: "Ayurvedic Pharmacopoeia of India"
+
+  - plant_common_name: "Ginger"
+    botanical_name: "Zingiber officinale"
+    sanskrit_name: "Ardraka / Shunthi"
+    contraindications:
+      - condition: "gallstones"
+        severity: "medium"
+        note: "Ginger stimulates bile production; use with caution in symptomatic cholelithiasis."
+        source: "German Commission E Monograph; CCRAS"
+      - condition: "peptic ulcer"
+        severity: "low"
+        note: "High doses of dried ginger may irritate active gastric ulceration."
+        source: "Ayurvedic Pharmacopoeia of India"
+
+  - plant_common_name: "Neem"
+    botanical_name: "Azadirachta indica"
+    sanskrit_name: "Nimba"
+    contraindications:
+      - condition: "pregnancy"
+        severity: "high"
+        note: "Documented antifertility and abortifacient effects in animal studies. Strictly contraindicated in pregnancy and lactation."
+        source: "CCRAS Monograph on Azadirachta indica; Ayurvedic Pharmacopoeia"
+      - condition: "infants"
+        severity: "high"
+        note: "Neem oil ingestion can cause toxic encephalopathy and metabolic acidosis in infants."
+        source: "Indian Pediatrics Clinical Case Reports"
+
+  - plant_common_name: "Guggulu"
+    botanical_name: "Commiphora mukul"
+    contraindications:
+      - condition: "liver disease"
+        severity: "medium"
+        note: "Contraindicated in acute inflammatory liver disease."
+        source: "CCRAS Monograph on Commiphora mukul"
+
+general_advisories:
+  - id: GA001
+    text: "Ayurvedic remedies described in this system represent documented traditional uses and research citations. They are not clinical diagnoses or prescription treatments."
+    source: "AYUSH Ministry Guidelines on Traditional Medicine Communication"
+  - id: GA002
+    text: "Consult a qualified Ayurvedic doctor (BAMS/MD-Ayurveda) or licensed healthcare practitioner before starting any herbal regimen, particularly if you take pharmaceutical medications or are pregnant/nursing."
+    source: "Central Council of Indian Medicine (CCIM)"
+
+syndrome_clusters:
+  - id: SYN001
+    condition_name: "Dengue / Acute Arboviral Infection"
+    ayurvedic_correlation: "Dandaka Jwara / Pitta-Kapha Jwara"
+    urgency: "urgent_clinical_evaluation"
+    severity: "high"
+    symptom_groups:
+      fever_terms: ["high fever", "fever", "fever over 102", "chills", "jwara", "jwara (ugra)"]
+      systemic_terms: ["body pain", "body ache", "joint pain", "muscle pain", "severe headache", "headache", "dizziness", "diziness", "fatigue", "weakness", "sarva angamarda"]
+      cardinal_terms: ["red spots", "red spots on the back", "rash", "skin rash", "petechiae", "bleeding gums", "bruising", "pain behind eyes", "dengue", "rakta mandalaroga"]
+    min_distinct_groups: 2
+    clinical_warning: "Your symptom pattern (high fever, severe body pain, and red spots/rash or dizziness) matches the clinical presentation of acute arboviral infections such as Dengue fever. Dengue can lead to rapid drops in platelet counts (thrombocytopenia) and bleeding risks requiring urgent clinical monitoring."
+    recommended_actions:
+      - "Visit an urgent care clinic or hospital immediately for professional clinical triage."
+      - "Request an urgent Complete Blood Count (CBC) with Platelet Count and Dengue NS1 / IgM rapid diagnostic testing."
+      - "Do NOT take aspirin, ibuprofen, or self-administered NSAIDs without medical approval, as they can worsen bleeding tendencies."
+      - "Maintain consistent fluid intake (electrolytes, oral rehydration solutions, coconut water) to avoid hemoconcentration."
+    supportive_herbal_guidance: "Home remedies CANNOT cure Dengue or replace medical management. However, if your doctor evaluates and confirms Dengue under supportive medical care, documented Ayurvedic supportive remedies (such as Carica papaya leaf extract and Giloy / Tinospora cordifolia) are recognized in AYUSH clinical advisories for supportive platelet maintenance and recovery alongside standard physician care."
+    supportive_herbs: ["Papaya Leaf", "Giloy", "Tulsi"]
+
+  - id: SYN002
+    condition_name: "Malaria / Intermittent Febrile Infection"
+    ayurvedic_correlation: "Vishama Jwara"
+    urgency: "urgent_clinical_evaluation"
+    severity: "high"
+    symptom_groups:
+      fever_terms: ["fever", "high fever", "chills", "sheeta jwara"]
+      systemic_terms: ["headache", "body pain", "fatigue", "vomiting", "nausea"]
+      cardinal_terms: ["shivering", "chills", "sweating", "rigors", "malaria", "kampa"]
+    min_distinct_groups: 2
+    clinical_warning: "Periodic high fever accompanied by severe chills, rigors, and sweating is characteristic of malaria and cyclical parasitemia."
+    recommended_actions:
+      - "Consult a doctor immediately for a Peripheral Blood Smear (PBS) or Rapid Diagnostic Test (RDT) for Plasmodium."
+      - "Eradication of blood parasites requires physician-prescribed antimalarial chemotherapy."
+    supportive_herbal_guidance: "If confirmed by diagnostic blood testing, bitter Ayurvedic febrifuges (Kiratatikta, Guduchi) may serve as supportive adjuvant care strictly under licensed medical direction."
+    supportive_herbs: ["Giloy", "Neem", "Tulsi"]
+
+  - id: SYN003
+    condition_name: "Typhoid / Enteric Fever"
+    ayurvedic_correlation: "Sannipata Jwara"
+    urgency: "urgent_clinical_evaluation"
+    severity: "high"
+    symptom_groups:
+      fever_terms: ["fever", "high fever", "persistent fever", "prolonged fever"]
+      systemic_terms: ["abdominal pain", "stomach pain", "headache", "loss of appetite", "weakness"]
+      cardinal_terms: ["coated tongue", "step-ladder fever", "typhoid", "rose spots"]
+    min_distinct_groups: 2
+    clinical_warning: "Prolonged high fever combined with abdominal discomfort, headache, and severe fatigue may indicate Typhoid (Salmonella enterica) infection."
+    recommended_actions:
+      - "Consult a physician for blood culture, Typhidot, or Widal serological testing."
+      - "Bacterial enteric fever requires targeted antibiotic therapy."
+    supportive_herbal_guidance: "Traditional cooling digestive infusions (Shadanga Paniya, Musta, Bilva) may support gastrointestinal comfort during recovery under physician supervision."
+    supportive_herbs: ["Musta / Nut Grass", "Bilva / Bael", "Giloy"]

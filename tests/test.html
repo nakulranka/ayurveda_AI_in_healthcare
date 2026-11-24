@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyurVidya — Frontend Tests</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #333;
+    }
+    h1 { margin-bottom: 1rem; }
+    .test-suite { margin: 1.5rem 0; }
+    .test-suite h2 { font-size: 1.1rem; margin-bottom: 0.5rem; border-bottom: 1px solid #ddd; padding-bottom: 0.3rem; }
+    .test { padding: 0.4rem 0.6rem; margin: 0.2rem 0; border-radius: 4px; font-size: 0.9rem; display: flex; gap: 0.5rem; }
+    .test.pass { background: #e8f5e9; color: #2e7d32; }
+    .test.fail { background: #ffebee; color: #c62828; }
+    .summary { margin-top: 2rem; padding: 1rem; border-radius: 6px; font-weight: bold; font-size: 1.1rem; }
+    .summary.all-pass { background: #e8f5e9; color: #2e7d32; }
+    .summary.has-fail { background: #ffebee; color: #c62828; }
+  </style>
+</head>
+<body>
+  <h1>AyurVidya — Frontend Tests</h1>
+  <div id="test-output"></div>
+
+  <!-- Load application scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/icons.js"></script>
+  <script src="../js/data-model.js"></script>
+  <script src="../js/mock-data.js"></script>
+  <script src="../js/service.js"></script>
+  <script src="../js/components.js"></script>
+
+  <script>
+    const results = [];
+    const output = document.getElementById('test-output');
+
+    function assert(name, condition, detail = '') {
+      results.push({ name, passed: !!condition, detail });
+    }
+
+    function renderResults() {
+      const suites = {};
+      results.forEach(r => {
+        const [suite, ...rest] = r.name.split(' > ');
+        if (!suites[suite]) suites[suite] = [];
+        suites[suite].push({ ...r, testName: rest.join(' > ') });
+      });
+
+      let html = '';
+      for (const [suite, tests] of Object.entries(suites)) {
+        html += `<div class="test-suite"><h2>${suite}</h2>`;
+        tests.forEach(t => {
+          html += `<div class="test ${t.passed ? 'pass' : 'fail'}">${t.passed ? '✓' : '✗'} ${t.testName}${t.detail ? ` — ${t.detail}` : ''}</div>`;
+        });
+        html += '</div>';
+      }
+
+      const total = results.length;
+      const passed = results.filter(r => r.passed).length;
+      const failed = total - passed;
+      html += `<div class="summary ${failed ? 'has-fail' : 'all-pass'}">${passed}/${total} tests passed${failed ? `, ${failed} failed` : ''}</div>`;
+
+      output.innerHTML = html;
+    }
+
+    // ═══════════════════════════════════════════════
+    // Test Suite: Data Model
+    // ═══════════════════════════════════════════════
+
+    (function testDataModel() {
+      const empty = DataModel.createEmptyResponse();
+      assert('Data Model > createEmptyResponse returns valid structure', empty.requestId === null && Array.isArray(empty.records));
+      assert('Data Model > hasValue returns false for null', !DataModel.hasValue(null));
+      assert('Data Model > hasValue returns false for empty string', !DataModel.hasValue(''));
+      assert('Data Model > hasValue returns true for valid string', DataModel.hasValue('test'));
+      assert('Data Model > isValidRecord validates required fields', DataModel.isValidRecord({ id: '1', commonName: 'Test' }));
+      assert('Data Model > isValidRecord rejects missing id', !DataModel.isValidRecord({ commonName: 'Test' }));
+      assert('Data Model > isValidRecord rejects null', !DataModel.isValidRecord(null));
+      assert('Data Model > getQuantityStatus returns missing for null', DataModel.getQuantityStatus(null) === 'missing');
+      assert('Data Model > getQuantityStatus returns missing for empty value', DataModel.getQuantityStatus({ value: null }) === 'missing');
+      assert('Data Model > getQuantityStatus returns conflict', DataModel.getQuantityStatus({ value: '5g', hasConflict: true }) === 'conflict');
+      assert('Data Model > getQuantityStatus returns available', DataModel.getQuantityStatus({ value: '5g', hasConflict: false }) === 'available');
+    })();
+
+    // ═══════════════════════════════════════════════
+    // Test Suite: Mock Data
+    // ═══════════════════════════════════════════════
+
+    (function testMockData() {
+      const coughResp = selectMockResponse('dry cough');
+      assert('Mock Data > selectMockResponse returns cough data for "dry cough"', coughResp.records.length > 0);
+      assert('Mock Data > cough response has demo flag', coughResp.isDemoData === true);
+      assert('Mock Data > records have valid structure', coughResp.records.every(r => DataModel.isValidRecord(r)));
+      assert('Mock Data > records have source attributions', coughResp.records.every(r => r.sources.length > 0));
+      assert('Mock Data > records have safety findings', coughResp.records.some(r => r.safetyFindings.length > 0));
+
+      const digestResp = selectMockResponse('indigestion');
+      assert('Mock Data > selectMockResponse returns digest data for "indigestion"', digestResp.records.length > 0);
+
+      // Check for quantity conflicts
+      const conflictRecord = coughResp.records.find(r => r.quantity && r.quantity.hasConflict);
+      assert('Mock Data > includes a record with quantity conflict', !!conflictRecord);
+
+      // Check for missing quantities
+      const missingQty = coughResp.records.find(r => !r.quantity || !r.quantity.value);
+      assert('Mock Data > includes records with missing quantity data', !!missingQty || digestResp.records.some(r => !r.quantity || !r.quantity.value));
+
+      assert('Mock Data > symptom chips are available', MOCK_SYMPTOM_CHIPS.length > 0);
+    })();
+
+    // ═══════════════════════════════════════════════
+    // Test Suite: Form Validation
+    // ═══════════════════════════════════════════════
+
+    (async function testFormValidation() {
+      // Test empty submission
+      const emptyResult = await AyurService.submitSymptoms({ rawText: '' });
+      assert('Form Validation > rejects empty input', emptyResult.status === 'error');
+
+      // Test short submission
+      const shortResult = await AyurService.submitSymptoms({ rawText: 'ab' });
+      assert('Form Validation > rejects too-short input', shortResult.status === 'error');
+
+      // Test valid submission
+      const validResult = await AyurService.submitSymptoms({ rawText: 'I have a dry cough and sore throat' });
+      assert('Form Validation > accepts valid input', validResult.status === 'success');
+      assert('Form Validation > returns records for valid input', validResult.records.length > 0);
+      assert('Form Validation > response has timestamp', !!validResult.timestamp);
+
+      renderResults(); // re-render after async
+    })();
+
+    // ═══════════════════════════════════════════════
+    // Test Suite: Component Rendering
+    // ═══════════════════════════════════════════════
+
+    (function testComponents() {
+      const panel = Components.symptomPanel({ chipsList: ['Cough', 'Headache'] });
+      assert('Components > symptomPanel renders form', panel.includes('id="symptom-form"'));
+      assert('Components > symptomPanel renders textarea', panel.includes('id="symptom-input"'));
+      assert('Components > symptomPanel renders chips', panel.includes('Cough') && panel.includes('Headache'));
+      assert('Components > symptomPanel has submit button', panel.includes('Find documented information'));
+
+      const loading = Components.loadingState();
+      assert('Components > loadingState renders skeleton', loading.includes('skeleton'));
+      assert('Components > loadingState has aria-busy', loading.includes('aria-busy="true"'));
+
+      const error = Components.errorState('Test error message');
+      assert('Components > errorState renders message', error.includes('Test error message'));
+      assert('Components > errorState has role alert', error.includes('role="alert"'));
+
+      const empty = Components.emptyState({ title: 'No results' });
+      assert('Components > emptyState renders title', empty.includes('No results'));
+
+      const demo = Components.demoBanner();
+      assert('Components > demoBanner renders demo notice', demo.includes('Demo data'));
+
+      const proto = Components.prototypeNotice();
+      assert('Components > prototypeNotice renders disclaimer', proto.includes('research prototype'));
+
+      // Test record rendering
+      const record = selectMockResponse('cough').records[0];
+      const recordHtml = Components.resultRecord(record, 0);
+      assert('Components > resultRecord renders common name', recordHtml.includes(record.commonName));
+      assert('Components > resultRecord renders botanical name', recordHtml.includes(record.botanicalName));
+      assert('Components > resultRecord has evidence toggle', recordHtml.includes('evidence-toggle-btn'));
+      assert('Components > resultRecord has safety toggle', recordHtml.includes('safety-toggle-btn'));
+      assert('Components > resultRecord renders source count', recordHtml.includes('source'));
+
+      // Test source citation
+      const source = record.sources[0];
+      const citationHtml = Components.sourceCitation(source);
+      assert('Components > sourceCitation renders title', citationHtml.includes(source.sourceTitle));
+      assert('Components > sourceCitation renders org', citationHtml.includes(source.sourceOrganization));
+
+      // Test safety item
+      const safety = record.safetyFindings[0];
+      const safetyHtml = Components.safetyItem(safety);
+      assert('Components > safetyItem renders category', safetyHtml.includes(safety.category));
+
+      // Test XSS escaping
+      const escaped = Components.escape('<script>alert("xss")<' + '/script>');
+      assert('Components > escape prevents XSS', !escaped.includes('<script>'));
+
+      // Test quantity rendering (missing)
+      const missingQtyRecord = { ...record, quantity: null };
+      const missingQtyHtml = Components.resultRecord(missingQtyRecord, 0);
+      assert('Components > renders missing quantity state', missingQtyHtml.includes('Not documented'));
+
+      // Test quantity rendering (conflict)
+      const conflictRecord = selectMockResponse('cough').records.find(r => r.quantity && r.quantity.hasConflict);
+      if (conflictRecord) {
+        const conflictHtml = Components.resultRecord(conflictRecord, 0);
+        assert('Components > renders quantity conflict state', conflictHtml.includes('Conflicting'));
+      }
+    })();
+
+    // ═══════════════════════════════════════════════
+    // Test Suite: Evidence Rendering
+    // ═══════════════════════════════════════════════
+
+    (function testEvidenceRendering() {
+      const record = selectMockResponse('cough').records[0];
+      const html = Components.resultRecord(record, 0);
+
+      // Check evidence panel
+      assert('Evidence > renders evidence panel', html.includes(`evidence-${record.id}`));
+      assert('Evidence > panel has source details', html.includes('Evidence &amp; source details'));
+
+      // Check sources
+      record.sources.forEach((source, i) => {
+        assert(`Evidence > renders source ${i + 1} title`, html.includes(Components.escape(source.sourceTitle)));
+      });
+
+      // Check for missing excerpt handling
+      const sourceNoExcerpt = { ...record.sources[0], supportingExcerpt: null };
+      const noExcerptHtml = Components.sourceCitation(sourceNoExcerpt);
+      assert('Evidence > handles missing excerpt', noExcerptHtml.includes('No supporting excerpt'));
+
+      // Check for missing URL handling
+      const sourceNoUrl = { ...record.sources[0], sourceUrl: null };
+      const noUrlHtml = Components.sourceCitation(sourceNoUrl);
+      assert('Evidence > handles missing URL', !noUrlHtml.includes('View source'));
+    })();
+
+    // ═══════════════════════════════════════════════
+    // Test Suite: Configuration
+    // ═══════════════════════════════════════════════
+
+    (function testConfig() {
+      assert('Config > APP_NAME is set', AppConfig.APP_NAME === 'AyurVidya');
+      assert('Config > DATA_MODE defaults to mock', AppConfig.DATA_MODE === 'mock');
+      assert('Config > API_ENDPOINTS are defined', Object.keys(AppConfig.API_ENDPOINTS).length > 0);
+      assert('Config > PIPELINE_STAGES are defined', AppConfig.PIPELINE_STAGES.length === 9);
+      assert('Config > FEATURES object exists', typeof AppConfig.FEATURES === 'object');
+    })();
+
+    // Initial render
+    renderResults();
+  </script>
+</body>
+</html>

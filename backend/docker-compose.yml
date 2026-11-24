@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ayurvidya_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ayuruser}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ayurpass123}
+      POSTGRES_DB: ${POSTGRES_DB:-ayurvidya}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ayuruser} -d ${POSTGRES_DB:-ayurvidya}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: ayurvidya_api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://ayuruser:ayurpass123@db:5432/ayurvidya
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.1-8b-instant}
+      EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+      FAISS_INDEX_PATH: backend/data/indexes
+      DATA_DIR: backend/data
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/backend/data
+      - ./safety_rules:/app/backend/safety_rules
+
+volumes:
+  postgres_data:

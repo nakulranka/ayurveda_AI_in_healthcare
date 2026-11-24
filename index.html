@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AyurVidya — Evidence-Grounded Ayurvedic Knowledge Explorer</title>
+  <meta name="description" content="A research prototype for exploring documented traditional Ayurvedic home-remedy information using semantic retrieval and evidence-grounded AI. Enter symptoms to find documented traditional uses, sources, and safety information." />
+  <meta name="theme-color" content="#070c12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <!-- Skip Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="header-brand">
+        <a href="#/" class="brand-link" aria-label="AyurVidya Home">
+          <svg class="brand-logo-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2a90b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span class="brand-name">AyurVidya</span>
+        </a>
+        <span class="prototype-badge" aria-label="Research Prototype">Research Prototype</span>
+      </div>
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#/" class="nav-link active" data-nav="home">Home</a></li>
+          <li><a href="#/explore" class="nav-link" data-nav="explore">Explore Remedies</a></li>
+          <li><a href="#/methodology" class="nav-link" data-nav="methodology">Sources &amp; Methodology</a></li>
+          <li><a href="#/about" class="nav-link" data-nav="about">About</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" class="menu-line-1"/>
+          <line x1="3" y1="12" x2="21" y2="12" class="menu-line-2"/>
+          <line x1="3" y1="18" x2="21" y2="18" class="menu-line-3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" role="main">
+    <!-- Pages injected by router -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <span class="brand-name">AyurVidya</span>
+          <p class="footer-desc">A research prototype for evidence-grounded exploration of documented Ayurvedic knowledge.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h3 class="footer-heading">Navigate</h3>
+            <ul>
+              <li><a href="#/">Home</a></li>
+              <li><a href="#/explore">Explore Remedies</a></li>
+              <li><a href="#/methodology">Sources &amp; Methodology</a></li>
+              <li><a href="#/about">About</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Resources</h3>
+            <ul>
+              <li><a href="https://cb.imsc.res.in/imppat/" target="_blank" rel="noopener noreferrer">IMPPAT 2.0</a></li>
+              <li><a href="https://ccras.nic.in/" target="_blank" rel="noopener noreferrer">CCRAS</a></li>
+              <li><a href="https://ayushportal.nic.in/" target="_blank" rel="noopener noreferrer">AYUSH Portal</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-notice">This research prototype provides information about documented traditional uses. It does not diagnose conditions or replace advice from a qualified healthcare professional.</p>
+        <p class="footer-copy">&copy; 2026 AyurVidya Research Project. For academic and research purposes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/data-model.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/service.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
