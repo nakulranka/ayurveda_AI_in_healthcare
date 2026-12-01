@@ -1,7 +1,7 @@
 /* ============================================================
    LAYOUT — Header, footer, content grids, responsive
-   Cosmic Ayurveda Aesthetic: Solid surfaces, crisp borders, no gradients
-   Palette: #2a90b8 (Cerulean Primary), #badeed (Powder Blue), #f56477 (Coral Accent)
+   Earthy Ayurveda: Cream surfaces, brown borders, green & saffron accents
+   NO gradients, NO glow effects
    ============================================================ */
 
 /* ── Header ── */
@@ -9,8 +9,8 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-default);
+  background: var(--color-green-500);
+  border-bottom: 2px solid var(--color-green-600);
 }
 
 .header-inner {
@@ -39,7 +39,7 @@
 .brand-logo-icon {
   width: 28px;
   height: 28px;
-  color: var(--color-primary-400);
+  color: var(--color-cream-100);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -49,7 +49,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-h3);
   font-weight: var(--weight-bold);
-  color: var(--color-powder-300);
+  color: var(--color-cream-0);
   letter-spacing: var(--tracking-tight);
 }
 
@@ -58,11 +58,11 @@
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--color-accent-400);
+  color: var(--color-green-900);
   padding: 3px 8px;
-  border: 1px solid var(--border-accent);
+  border: 1px solid var(--color-gold-500);
   border-radius: var(--radius-sm);
-  background: var(--bg-accent-subtle);
+  background: var(--color-gold-500);
   line-height: 1;
 }
 
@@ -80,7 +80,7 @@
   padding: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  color: var(--text-secondary);
+  color: var(--color-green-100);
   text-decoration: none;
   border-radius: var(--radius-md);
   transition: color var(--transition-fast), background-color var(--transition-fast);
@@ -89,15 +89,15 @@
 }
 
 .nav-link:hover {
-  color: var(--color-powder-300);
-  background-color: var(--bg-surface-subtle);
+  color: var(--color-cream-0);
+  background-color: var(--color-green-600);
 }
 
 .nav-link.active {
-  color: var(--color-powder-300);
+  color: var(--color-cream-0);
   font-weight: var(--weight-semibold);
-  background-color: var(--bg-surface-subtle);
-  border-bottom: 2px solid var(--color-primary-400);
+  background-color: var(--color-green-700);
+  border-bottom: 2px solid var(--color-gold-500);
 }
 
 .mobile-menu-btn {
@@ -106,20 +106,20 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: var(--text-primary);
+  color: var(--color-cream-0);
   border-radius: var(--radius-md);
 }
 
 .mobile-menu-btn:hover {
-  background-color: var(--bg-surface-subtle);
+  background-color: var(--color-green-600);
 }
 
 /* ── Footer ── */
 .site-footer {
-  background: var(--color-neutral-950);
-  color: var(--color-neutral-300);
+  background: var(--color-brown-900);
+  color: var(--color-brown-200);
   margin-top: auto;
-  border-top: 1px solid var(--border-default);
+  border-top: 2px solid var(--color-brown-700);
 }
 
 .footer-inner {
@@ -133,20 +133,21 @@
   justify-content: space-between;
   gap: var(--space-12);
   padding-bottom: var(--space-10);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--color-brown-700);
 }
 
 .footer-brand .brand-name {
-  color: var(--color-powder-300);
+  color: var(--color-cream-100);
   margin-bottom: var(--space-3);
   display: block;
+  font-size: var(--text-h3);
 }
 
 .footer-desc {
   font-size: var(--text-sm);
   line-height: var(--leading-body);
   max-width: 28rem;
-  color: var(--color-neutral-400);
+  color: var(--color-brown-300);
 }
 
 .footer-links {
@@ -160,7 +161,7 @@
   font-weight: var(--weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-widest);
-  color: var(--color-primary-300);
+  color: var(--color-green-300);
   margin-bottom: var(--space-4);
 }
 
@@ -174,7 +175,7 @@
 }
 
 .footer-col a {
-  color: var(--color-neutral-400);
+  color: var(--color-brown-300);
   font-size: var(--text-sm);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -183,7 +184,7 @@
 }
 
 .footer-col a:hover {
-  color: var(--color-powder-300);
+  color: var(--color-cream-100);
 }
 
 .footer-bottom {
@@ -192,7 +193,7 @@
 
 .footer-notice {
   font-size: var(--text-xs);
-  color: var(--color-neutral-500);
+  color: var(--color-brown-400);
   line-height: var(--leading-body);
   max-width: var(--max-width-reading);
   margin-bottom: var(--space-4);
@@ -200,7 +201,7 @@
 
 .footer-copy {
   font-size: var(--text-xxs);
-  color: var(--color-neutral-500);
+  color: var(--color-brown-500);
 }
 
 /* ── Content Containers ── */
@@ -332,10 +333,10 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: var(--bg-surface);
+    background: var(--color-green-900);
     z-index: 99;
     padding: var(--space-6) var(--space-4);
-    border-top: 1px solid var(--border-default);
+    border-top: 1px solid var(--color-green-700);
   }
 
   .header-nav.open {
@@ -350,7 +351,7 @@
   .nav-link {
     font-size: var(--text-base);
     padding: var(--space-3) var(--space-4);
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--color-green-700);
     border-radius: var(--radius-sm);
   }
 

@@ -1,7 +1,8 @@
 /* ============================================================
-   BASE STYLES — Cosmic Ayurveda
-   Solid celestial backgrounds, sacred serif typography, clean borders
-   Strictly NO gradients, solid surfaces, restrained shadows (max 2 types)
+   BASE STYLES — AyurVidya
+   Aesthetic: Earthy Ayurveda — Warm, natural, grounded
+   Cream backgrounds, brown text, earthy green & saffron accents
+   NO gradients, NO glow, NO AI aesthetic
    ============================================================ */
 
 /* ── Reset ── */
@@ -45,7 +46,7 @@ main {
   position: absolute;
   top: -100px;
   left: var(--space-4);
-  background: var(--color-primary-600);
+  background: var(--color-green-500);
   color: var(--text-inverse);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
@@ -53,7 +54,7 @@ main {
   font-weight: var(--weight-semibold);
   text-decoration: none;
   font-size: var(--text-sm);
-  border: 1px solid var(--border-powder);
+  border: 1px solid var(--color-green-400);
 }
 
 .skip-link:focus {
@@ -62,7 +63,7 @@ main {
   box-shadow: var(--focus-ring);
 }
 
-/* ── Typography — Sacred Editorial ── */
+/* ── Typography ── */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: var(--weight-semibold);
@@ -74,24 +75,24 @@ h1 {
   font-size: var(--text-h1);
   letter-spacing: var(--tracking-tight);
   font-weight: var(--weight-bold);
-  color: var(--text-heading);
+  color: var(--color-brown-800);
 }
 
 h2 {
   font-size: var(--text-h2);
   letter-spacing: var(--tracking-tight);
-  color: var(--text-heading);
+  color: var(--color-brown-800);
 }
 
 h3 {
   font-size: var(--text-h3);
-  color: var(--text-heading);
+  color: var(--color-brown-800);
 }
 
 h4 {
   font-size: var(--text-h4);
   font-weight: var(--weight-medium);
-  color: var(--color-neutral-100);
+  color: var(--color-brown-700);
 }
 
 p {
@@ -113,7 +114,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-powder-100);
+  color: var(--color-green-700);
 }
 
 a:focus-visible {
@@ -124,7 +125,7 @@ a:focus-visible {
 
 strong {
   font-weight: var(--weight-semibold);
-  color: var(--color-neutral-100);
+  color: var(--color-brown-700);
 }
 
 small {
@@ -136,13 +137,13 @@ code {
   font-family: var(--font-mono);
   font-size: 0.88em;
   background: var(--bg-surface-subtle);
-  color: var(--color-primary-300);
+  color: var(--color-green-700);
   padding: 0.15em 0.45em;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-default);
 }
 
-/* ── Cosmic Divider ── */
+/* ── Divider ── */
 hr, .cosmic-divider {
   border: none;
   border-top: 1px solid var(--border-default);
@@ -150,7 +151,6 @@ hr, .cosmic-divider {
   position: relative;
 }
 
-/* Optional celestial node on divider */
 .cosmic-divider::after {
   content: '✦';
   position: absolute;
@@ -160,7 +160,7 @@ hr, .cosmic-divider {
   background: var(--bg-page);
   padding: 0 var(--space-3);
   font-size: 11px;
-  color: var(--color-primary-400);
+  color: var(--color-green-400);
   line-height: 1;
 }
 
@@ -205,7 +205,7 @@ th {
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
-  color: var(--color-powder-300);
+  color: var(--color-brown-600);
   background: var(--bg-surface-subtle);
 }
 
@@ -249,8 +249,8 @@ label {
 
 /* ── Selection ── */
 ::selection {
-  background: var(--color-primary-700);
-  color: var(--color-neutral-0);
+  background: var(--color-green-200);
+  color: var(--color-brown-900);
 }
 
 /* ── Accessibility Utility ── */
@@ -267,7 +267,7 @@ label {
 }
 
 /* ── Micro-Animations ── */
-@keyframes celestialFadeIn {
+@keyframes earthyFadeIn {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -279,5 +279,5 @@ label {
 }
 
 .anim-fade-in {
-  animation: celestialFadeIn 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  animation: earthyFadeIn 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
 }

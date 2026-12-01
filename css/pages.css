@@ -1,8 +1,7 @@
 /* ============================================================
    PAGES — Page-specific styles
-   Cosmic Ayurveda Aesthetic: Solid surfaces, crisp borders, no gradients
-   Palette: #2a90b8 (Cerulean Primary), #badeed (Powder Blue), #f56477 (Coral Accent)
-   Strictly NO gradients, solid surfaces, restrained shadows (max 2 types)
+   Earthy Ayurveda: Cream surfaces, brown borders, green & saffron accents
+   NO gradients, NO glow effects
    ============================================================ */
 
 /* ── Page View Transition ── */
@@ -21,7 +20,7 @@
   }
 }
 
-/* ── Home: Cosmic Editorial Hero ── */
+/* ── Home: Editorial Hero ── */
 .hero-editorial {
   padding: var(--space-12) 0 var(--space-10);
   background: var(--bg-surface);
@@ -41,9 +40,9 @@
   font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
-  color: var(--color-powder-300);
-  background: var(--bg-powder);
-  border: 1px solid var(--border-primary);
+  color: var(--color-green-700);
+  background: var(--color-green-50);
+  border: 1px solid var(--color-green-300);
   padding: 4px 12px;
   border-radius: var(--radius-pill);
   margin-bottom: var(--space-4);
@@ -52,7 +51,7 @@
 .hero-tag-icon {
   width: 14px;
   height: 14px;
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
 }
 
 .hero-headline {
@@ -61,19 +60,19 @@
   font-weight: var(--weight-bold);
   line-height: 1.18;
   letter-spacing: var(--tracking-tight);
-  color: var(--color-neutral-100);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-3);
 }
 
 .hero-headline em {
   font-style: italic;
-  color: var(--color-powder-300);
+  color: var(--color-green-600);
 }
 
 .hero-sanskrit-quote {
   font-family: var(--font-heading);
   font-size: var(--text-sm);
-  color: var(--color-primary-300);
+  color: var(--color-green-600);
   letter-spacing: var(--tracking-wide);
   margin-bottom: var(--space-4);
   display: block;
@@ -109,17 +108,17 @@
 
 /* ── Symptom Entry Panel ── */
 .symptom-panel {
-  background: var(--bg-surface-subtle);
+  background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   max-width: 44rem;
   transition: border-color var(--transition-fast);
-  box-shadow: none;
+  box-shadow: var(--shadow-sm);
 }
 
 .symptom-panel:focus-within {
-  border-color: var(--color-primary-400);
+  border-color: var(--color-green-400);
 }
 
 .symptom-panel-header {
@@ -130,7 +129,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-h3);
   font-weight: var(--weight-semibold);
-  color: var(--color-powder-300);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-1);
 }
 
@@ -142,7 +141,7 @@
 .symptom-chips {
   margin-bottom: var(--space-5);
   padding: var(--space-4);
-  background: var(--bg-surface);
+  background: var(--bg-surface-subtle);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
 }
@@ -163,7 +162,7 @@
   font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
-  color: var(--color-powder-300);
+  color: var(--color-brown-700);
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -172,7 +171,7 @@
 .symptom-chips-label svg {
   width: 14px;
   height: 14px;
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
 }
 
 .symptom-chips-hint {
@@ -214,7 +213,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-h2);
   font-weight: var(--weight-semibold);
-  color: var(--color-powder-300);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-8);
 }
 
@@ -233,14 +232,14 @@
 }
 
 .pipeline-step-card:hover {
-  border-color: var(--color-primary-400);
+  border-color: var(--color-green-400);
 }
 
 .pipeline-step-num {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   margin-bottom: var(--space-2);
@@ -250,7 +249,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
-  color: var(--color-neutral-100);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-2);
 }
 
@@ -306,7 +305,7 @@
   font-weight: var(--weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
-  color: var(--color-primary-300);
+  color: var(--color-green-600);
   margin-bottom: var(--space-2);
 }
 
@@ -315,7 +314,7 @@
   font-size: var(--text-h3);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
-  color: var(--color-neutral-100);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-3);
 }
 
@@ -342,13 +341,14 @@
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   overflow: hidden;
-  transition: border-color var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   margin-bottom: var(--space-5);
-  box-shadow: none;
+  box-shadow: var(--shadow-sm);
 }
 
 .result-record:hover {
-  border-color: var(--color-primary-400);
+  border-color: var(--color-green-400);
+  box-shadow: var(--shadow-md);
 }
 
 .result-record.hidden-by-filter {
@@ -373,14 +373,14 @@
   font-family: var(--font-heading);
   font-size: var(--text-h3);
   font-weight: var(--weight-semibold);
-  color: var(--color-powder-300);
+  color: var(--color-brown-800);
   line-height: var(--leading-tight);
 }
 
 .result-record-botanical {
   font-style: italic;
   font-size: var(--text-sm);
-  color: var(--color-primary-300);
+  color: var(--color-green-600);
   margin-top: var(--space-1);
 }
 
@@ -455,7 +455,7 @@
   gap: var(--space-2);
 }
 
-/* ── Evidence Details Panel (Smooth Expandable) ── */
+/* ── Evidence Details Panel ── */
 .evidence-panel {
   border-top: 1px solid var(--border-light);
   background: var(--bg-surface-subtle);
@@ -469,13 +469,13 @@
 
 .evidence-panel-header {
   padding: var(--space-3) var(--space-6);
-  background: var(--bg-powder);
+  background: var(--color-brown-100);
   border-bottom: 1px solid var(--border-light);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
-  color: var(--color-powder-300);
+  color: var(--color-brown-700);
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -501,10 +501,10 @@
   font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
-  color: var(--color-accent-400);
+  color: var(--color-saffron-700);
   padding: 2px 7px;
-  background: var(--bg-accent-subtle);
-  border: 1px solid var(--border-accent);
+  background: var(--color-saffron-50);
+  border: 1px solid var(--color-saffron-300);
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-2);
 }
@@ -538,7 +538,7 @@
 .methodology-section h2 {
   margin-bottom: var(--space-6);
   padding-bottom: var(--space-3);
-  border-bottom: 2px solid var(--color-primary-700);
+  border-bottom: 2px solid var(--color-green-400);
   color: var(--text-heading);
 }
 
@@ -564,14 +564,14 @@
 }
 
 .comparison-tab-btn:hover {
-  color: var(--color-powder-300);
-  background: var(--bg-surface-subtle);
+  color: var(--color-green-700);
+  background: var(--color-green-50);
 }
 
 .comparison-tab-btn.active {
-  color: var(--color-powder-300);
-  background: var(--bg-surface-subtle);
-  border: 1px solid var(--border-primary);
+  color: var(--color-green-800);
+  background: var(--color-green-50);
+  border: 1px solid var(--color-green-400);
   font-weight: var(--weight-bold);
 }
 
@@ -649,7 +649,7 @@
 }
 
 .metric-card:hover {
-  border-color: var(--color-primary-400);
+  border-color: var(--color-green-400);
 }
 
 .metric-label {
@@ -665,12 +665,12 @@
   font-family: var(--font-heading);
   font-size: var(--text-h2);
   font-weight: var(--weight-bold);
-  color: var(--color-powder-300);
+  color: var(--color-green-600);
 }
 
 .metric-pending {
   font-size: var(--text-sm);
-  color: var(--color-neutral-400);
+  color: var(--color-brown-400);
   font-style: italic;
 }
 
@@ -699,17 +699,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-powder);
-  border: 1px solid var(--border-primary);
+  background: var(--color-green-50);
+  border: 1px solid var(--color-green-300);
   border-radius: var(--radius-md);
-  color: var(--color-powder-300);
+  color: var(--color-green-600);
 }
 
 .source-info h3 {
   font-family: var(--font-heading);
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
-  color: var(--color-neutral-100);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-1);
 }
 

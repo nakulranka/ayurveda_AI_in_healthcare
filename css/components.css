@@ -1,8 +1,7 @@
 /* ============================================================
    COMPONENTS — Reusable UI elements
-   Cosmic Ayurveda Aesthetic: Solid surfaces, crisp borders, no gradients
-   Palette: #2a90b8 (Cerulean Primary), #badeed (Powder Blue), #f56477 (Coral Accent)
-   Strictly NO gradients, solid surfaces, restrained shadows (max 2 types)
+   Earthy Ayurveda: Cream surfaces, brown borders, green & saffron accents
+   NO gradients, NO glow/neon effects
    ============================================================ */
 
 /* ── Buttons ── */
@@ -24,7 +23,7 @@
   min-width: 44px;
   cursor: pointer;
   border: 1px solid transparent;
-  box-shadow: none; /* User rule: strictly no shadow on buttons */
+  box-shadow: none;
 }
 
 .btn:active {
@@ -32,55 +31,55 @@
 }
 
 .btn-primary {
-  background-color: var(--color-primary-600);
+  background-color: var(--color-green-500);
   color: var(--text-inverse);
-  border-color: var(--color-primary-600);
+  border-color: var(--color-green-600);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-500);
-  border-color: var(--color-primary-500);
+  background-color: var(--color-green-600);
+  border-color: var(--color-green-700);
   color: var(--text-inverse);
 }
 
 .btn-primary:active {
-  background-color: var(--color-primary-700);
+  background-color: var(--color-green-700);
 }
 
 .btn-primary:disabled {
-  background-color: var(--color-neutral-800);
-  border-color: var(--color-neutral-700);
-  color: var(--color-neutral-500);
+  background-color: var(--color-brown-200);
+  border-color: var(--color-brown-300);
+  color: var(--color-brown-400);
   cursor: not-allowed;
   transform: none;
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-powder-300);
+  color: var(--color-brown-700);
   border-color: var(--border-default);
 }
 
 .btn-secondary:hover {
-  border-color: var(--color-primary-400);
-  background-color: var(--bg-surface-subtle);
-  color: var(--color-powder-100);
+  border-color: var(--color-green-400);
+  background-color: var(--bg-green-subtle);
+  color: var(--color-green-700);
 }
 
 .btn-secondary:active {
-  background-color: var(--color-neutral-800);
+  background-color: var(--color-green-100);
 }
 
 .btn-accent {
-  background-color: var(--color-accent-600);
-  color: #ffffff;
-  border-color: var(--color-accent-600);
+  background-color: var(--color-saffron-500);
+  color: var(--text-inverse);
+  border-color: var(--color-saffron-600);
 }
 
 .btn-accent:hover {
-  background-color: var(--color-accent-500);
-  border-color: var(--color-accent-500);
-  color: #ffffff;
+  background-color: var(--color-saffron-600);
+  border-color: var(--color-saffron-700);
+  color: var(--text-inverse);
 }
 
 .btn-text {
@@ -95,7 +94,7 @@
 }
 
 .btn-text:hover {
-  color: var(--color-powder-100);
+  color: var(--color-green-700);
 }
 
 .btn-sm {
@@ -110,13 +109,13 @@
   min-height: 44px;
   border-radius: var(--radius-md);
   border: 1px solid transparent;
-  color: var(--color-powder-300);
+  color: var(--color-brown-600);
 }
 
 .btn-icon:hover {
   background-color: var(--bg-surface-subtle);
   border-color: var(--border-light);
-  color: var(--color-neutral-100);
+  color: var(--color-brown-800);
 }
 
 /* ── Form Controls ── */
@@ -131,7 +130,7 @@
   align-items: baseline;
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
-  color: var(--color-powder-300);
+  color: var(--color-brown-700);
   margin-bottom: var(--space-2);
 }
 
@@ -164,13 +163,13 @@
 .form-input:focus,
 .form-textarea:focus {
   outline: none;
-  border-color: var(--color-primary-400);
-  box-shadow: var(--focus-ring); /* Allowed Shadow Type 1 */
+  border-color: var(--color-green-400);
+  box-shadow: var(--focus-ring);
 }
 
 .form-input::placeholder,
 .form-textarea::placeholder {
-  color: var(--color-neutral-500);
+  color: var(--color-brown-400);
 }
 
 /* Character Count & Clear bar */
@@ -208,7 +207,7 @@
 }
 
 .input-clear-btn:hover {
-  color: var(--color-powder-300);
+  color: var(--color-brown-700);
 }
 
 /* ── Chips / Interactive Suggestion Pills ── */
@@ -224,7 +223,7 @@
   border-radius: var(--radius-pill);
   background-color: var(--bg-surface-subtle);
   border: 1px solid var(--border-default);
-  color: var(--color-neutral-200);
+  color: var(--color-brown-700);
   cursor: pointer;
   white-space: nowrap;
   line-height: 1.3;
@@ -236,7 +235,7 @@
 .chip .chip-icon-add {
   font-size: 13px;
   font-weight: 700;
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
   line-height: 1;
 }
 
@@ -252,9 +251,9 @@
 
 .chip:hover,
 .symptom-chip-btn:hover {
-  background-color: #1a2736;
-  border-color: var(--color-primary-400);
-  color: #ffffff;
+  background-color: var(--color-green-100);
+  border-color: var(--color-green-400);
+  color: var(--color-green-800);
   transform: translateY(-1px);
 }
 
@@ -267,8 +266,8 @@
 .chip[aria-pressed="true"],
 .symptom-chip-btn.active,
 .symptom-chip-btn[aria-pressed="true"] {
-  background-color: var(--color-primary-600) !important;
-  border-color: var(--color-primary-400) !important;
+  background-color: var(--color-green-500) !important;
+  border-color: var(--color-green-600) !important;
   color: var(--text-inverse) !important;
   font-weight: var(--weight-bold) !important;
 }
@@ -297,33 +296,33 @@
 }
 
 .badge-primary {
-  background: var(--bg-powder);
-  color: var(--color-powder-300);
-  border-color: var(--border-primary);
+  background: var(--bg-green-subtle);
+  color: var(--color-green-700);
+  border-color: var(--color-green-300);
 }
 
 .badge-accent {
   background: var(--bg-accent-subtle);
-  color: var(--color-accent-400);
-  border-color: var(--border-accent);
+  color: var(--color-saffron-700);
+  border-color: var(--color-saffron-300);
 }
 
 .badge-neutral {
   background: var(--bg-surface-subtle);
-  color: var(--color-neutral-300);
+  color: var(--color-brown-600);
   border-color: var(--border-default);
 }
 
 .badge-warning {
-  background: #251c10;
-  color: #f1b34a;
-  border-color: #5a4115;
+  background: var(--bg-gold-subtle);
+  color: var(--color-gold-700);
+  border-color: var(--color-gold-300);
 }
 
 .badge-danger {
-  background: var(--bg-accent-subtle);
-  color: var(--color-accent-400);
-  border-color: var(--border-danger);
+  background: #fdf0ef;
+  color: #9b2c2c;
+  border-color: #feb2b2;
 }
 
 /* Dosha Badges */
@@ -335,21 +334,21 @@
 }
 
 .badge-vata {
-  background: #11202f;
-  color: #72bde6;
-  border: 1px solid #1f4263;
+  background: var(--color-green-50);
+  color: var(--color-green-700);
+  border: 1px solid var(--color-green-200);
 }
 
 .badge-pitta {
-  background: #2e141a;
-  color: #f78595;
-  border: 1px solid #6b222f;
+  background: var(--color-saffron-50);
+  color: var(--color-saffron-700);
+  border: 1px solid var(--color-saffron-200);
 }
 
 .badge-kapha {
-  background: #102422;
-  color: #6ed0bf;
-  border: 1px solid #1c524c;
+  background: var(--color-gold-100);
+  color: var(--color-gold-700);
+  border: 1px solid var(--color-gold-300);
 }
 
 /* ── Cards & Panels ── */
@@ -360,7 +359,7 @@
   padding: var(--space-6);
   position: relative;
   transition: border-color var(--transition-fast), transform var(--transition-fast);
-  box-shadow: none; /* Strictly no shadow on cards */
+  box-shadow: var(--shadow-sm);
 }
 
 .card-interactive {
@@ -368,7 +367,7 @@
 }
 
 .card-interactive:hover {
-  border-color: var(--color-primary-500);
+  border-color: var(--color-green-400);
   transform: translateY(-2px);
 }
 
@@ -384,7 +383,7 @@
   font-family: var(--font-heading);
   font-size: var(--text-h3);
   font-weight: var(--weight-bold);
-  color: var(--color-powder-300);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-1);
 }
 
@@ -426,7 +425,7 @@
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
   margin-top: 2px;
 }
 
@@ -437,7 +436,7 @@
 .notice-title {
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
-  color: var(--color-powder-300);
+  color: var(--color-brown-800);
   margin-bottom: var(--space-1);
 }
 
@@ -450,7 +449,7 @@
 
 .notice-warning {
   border-left-color: var(--color-warning);
-  background: #1c150c;
+  background: var(--bg-gold-subtle);
 }
 
 .notice-warning .notice-icon {
@@ -459,11 +458,11 @@
 
 .notice-danger {
   border-left-color: var(--color-danger);
-  background: var(--bg-accent-subtle);
+  background: #fdf0ef;
 }
 
 .notice-danger .notice-icon {
-  color: var(--color-accent-400);
+  color: var(--color-danger);
 }
 
 /* ── Accordion ── */
@@ -482,7 +481,7 @@
   padding: var(--space-3) var(--space-4);
   font-weight: var(--weight-semibold);
   font-size: var(--text-sm);
-  color: var(--color-powder-300);
+  color: var(--color-brown-800);
   cursor: pointer;
   user-select: none;
   background: var(--bg-surface);
@@ -554,13 +553,14 @@ details[open] .accordion-chevron {
 }
 
 .filter-btn:hover {
-  color: var(--color-powder-300);
-  border-color: var(--color-primary-400);
+  color: var(--color-green-700);
+  border-color: var(--color-green-400);
+  background-color: var(--color-green-50);
 }
 
 .filter-btn.active {
-  background: var(--color-primary-600);
-  border-color: var(--color-primary-600);
+  background: var(--color-green-500);
+  border-color: var(--color-green-600);
   color: var(--text-inverse);
   font-weight: var(--weight-bold);
 }
@@ -569,14 +569,14 @@ details[open] .accordion-chevron {
   font-size: 10px;
   padding: 1px 5px;
   border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.12);
   line-height: 1.2;
 }
 
 /* ── Red-Flag Emergency Screener ── */
 .screener-banner {
-  background: var(--bg-accent-subtle);
-  border: 1px solid var(--border-accent);
+  background: #fdf0ef;
+  border: 1px solid #f5a9a0;
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
   margin-bottom: var(--space-6);
@@ -597,7 +597,7 @@ details[open] .accordion-chevron {
 .screener-banner-icon {
   width: 22px;
   height: 22px;
-  color: var(--color-accent-400);
+  color: var(--color-danger);
   flex-shrink: 0;
 }
 
@@ -607,23 +607,23 @@ details[open] .accordion-chevron {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(4, 7, 10, 0.75);
+  background: rgba(61, 43, 31, 0.6);
   z-index: 200;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-4);
-  animation: celestialFadeIn 180ms ease forwards;
+  animation: earthyFadeIn 180ms ease forwards;
 }
 
 .screener-modal {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-accent);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   max-width: 540px;
   width: 100%;
   padding: var(--space-6);
-  box-shadow: var(--shadow-modal); /* Allowed Shadow Type 2 */
+  box-shadow: var(--shadow-modal);
   position: relative;
 }
 
@@ -639,7 +639,7 @@ details[open] .accordion-chevron {
 .screener-modal-title {
   font-family: var(--font-heading);
   font-size: var(--text-h3);
-  color: var(--color-accent-400);
+  color: var(--color-danger);
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -663,13 +663,13 @@ details[open] .accordion-chevron {
 .screener-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--color-accent-500);
+  accent-color: var(--color-saffron-500);
   cursor: pointer;
 }
 
 .screener-alert-box {
-  background: #331017;
-  border: 1px solid var(--border-danger);
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
   border-radius: var(--radius-md);
   padding: var(--space-4);
   margin-top: var(--space-4);
@@ -683,11 +683,11 @@ details[open] .accordion-chevron {
 .screener-alert-title {
   font-weight: var(--weight-bold);
   font-size: var(--text-sm);
-  color: var(--color-accent-400);
+  color: #9b2c2c;
   margin-bottom: var(--space-1);
 }
 
-/* ── Floating Toast (Allowed Shadow Type 2) ── */
+/* ── Floating Toast ── */
 .toast-container {
   position: fixed;
   bottom: var(--space-6);
@@ -700,8 +700,8 @@ details[open] .accordion-chevron {
 }
 
 .toast {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-5);
   color: var(--text-primary);
@@ -709,15 +709,15 @@ details[open] .accordion-chevron {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  box-shadow: var(--shadow-modal); /* Allowed Shadow Type 2 */
+  box-shadow: var(--shadow-modal);
   pointer-events: auto;
-  animation: celestialFadeIn 220ms ease forwards;
+  animation: earthyFadeIn 220ms ease forwards;
 }
 
 .toast-icon {
   width: 18px;
   height: 18px;
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
   flex-shrink: 0;
 }
 
@@ -737,11 +737,11 @@ details[open] .accordion-chevron {
 }
 
 .btn-copy-citation:hover {
-  color: var(--color-powder-300);
-  border-color: var(--color-primary-400);
+  color: var(--color-brown-800);
+  border-color: var(--color-brown-400);
 }
 
-/* ── Match Relevance Meter (Solid Bar, No Gradients) ── */
+/* ── Match Relevance Meter ── */
 .match-meter {
   display: flex;
   align-items: center;
@@ -751,14 +751,14 @@ details[open] .accordion-chevron {
 .match-bar-track {
   flex: 1;
   height: 6px;
-  background: var(--color-neutral-800);
+  background: var(--color-brown-200);
   border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
 .match-bar-fill {
   height: 100%;
-  background-color: var(--color-primary-500);
+  background-color: var(--color-green-500);
   border-radius: var(--radius-pill);
   transition: width 400ms cubic-bezier(0.2, 0, 0, 1);
 }
@@ -767,7 +767,7 @@ details[open] .accordion-chevron {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
-  color: var(--color-primary-300);
+  color: var(--color-green-600);
   min-width: 36px;
   text-align: right;
 }
@@ -787,20 +787,20 @@ details[open] .accordion-chevron {
   border-radius: var(--radius-sm);
   background: var(--bg-surface-subtle);
   border: 1px solid var(--border-default);
-  color: var(--color-neutral-300);
+  color: var(--color-brown-600);
 }
 
-/* ── Skeleton Loading (Pulsing Solid Surface, Strictly No Gradient) ── */
+/* ── Skeleton Loading ── */
 .skeleton {
-  background-color: var(--bg-surface-subtle);
+  background-color: var(--color-brown-100);
   border-radius: var(--radius-md);
   animation: skeletonPulse 1.2s infinite ease-in-out;
 }
 
 @keyframes skeletonPulse {
-  0% { opacity: 0.4; }
-  50% { opacity: 0.85; }
-  100% { opacity: 0.4; }
+  0% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.5; }
 }
 
 .skeleton-text {
@@ -822,7 +822,7 @@ details[open] .accordion-chevron {
 /* ── Clinical Syndrome Alert Banner ── */
 .syndrome-alert-banner {
   background: var(--bg-surface);
-  border: 2px solid var(--color-accent-600);
+  border: 2px solid var(--color-saffron-500);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   margin-bottom: var(--space-6);
@@ -844,9 +844,9 @@ details[open] .accordion-chevron {
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--color-accent-400);
-  background: rgba(245, 100, 119, 0.12);
-  border: 1px solid var(--color-accent-600);
+  color: var(--color-saffron-700);
+  background: var(--color-saffron-50);
+  border: 1px solid var(--color-saffron-400);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   margin-bottom: var(--space-3);
@@ -855,7 +855,7 @@ details[open] .accordion-chevron {
 .syndrome-pulse-dot {
   width: 8px;
   height: 8px;
-  background-color: var(--color-accent-500);
+  background-color: var(--color-saffron-500);
   border-radius: 50%;
   display: inline-block;
   animation: pulseDot 1.5s infinite ease-in-out;
@@ -877,7 +877,7 @@ details[open] .accordion-chevron {
 }
 
 .syndrome-title svg {
-  color: var(--color-accent-500);
+  color: var(--color-saffron-500);
   flex-shrink: 0;
   width: 28px;
   height: 28px;
@@ -885,7 +885,7 @@ details[open] .accordion-chevron {
 
 .syndrome-correlation {
   font-size: var(--text-sm);
-  color: var(--color-primary-300);
+  color: var(--color-green-600);
   margin-top: var(--space-1);
 }
 
@@ -893,15 +893,15 @@ details[open] .accordion-chevron {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  background: rgba(245, 100, 119, 0.08);
-  border-left: 4px solid var(--color-accent-500);
+  background: var(--color-saffron-50);
+  border-left: 4px solid var(--color-saffron-500);
   padding: var(--space-4);
   border-radius: var(--radius-sm);
   margin-bottom: var(--space-5);
 }
 
 .syndrome-warning-icon {
-  color: var(--color-accent-500);
+  color: var(--color-saffron-600);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -947,7 +947,7 @@ details[open] .accordion-chevron {
 }
 
 .syndrome-section-subtitle svg {
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
   width: 18px;
   height: 18px;
 }
@@ -971,7 +971,7 @@ details[open] .accordion-chevron {
 }
 
 .action-check-icon {
-  color: var(--color-accent-400);
+  color: var(--color-green-500);
   flex-shrink: 0;
   margin-top: 1px;
 }
@@ -1006,9 +1006,9 @@ details[open] .accordion-chevron {
 }
 
 .chip-supportive-herb {
-  background: var(--color-primary-900);
-  border: 1px solid var(--color-primary-700);
-  color: var(--color-powder-200);
+  background: var(--color-green-50);
+  border: 1px solid var(--color-green-300);
+  color: var(--color-green-700);
   font-size: var(--text-xs);
   padding: 3px 10px;
   display: inline-flex;
@@ -1020,7 +1020,7 @@ details[open] .accordion-chevron {
 .chip-supportive-herb svg {
   width: 14px;
   height: 14px;
-  color: var(--color-primary-300);
+  color: var(--color-green-500);
 }
 
 .syndrome-footer-note {
@@ -1031,13 +1031,13 @@ details[open] .accordion-chevron {
   color: var(--text-tertiary);
   line-height: var(--leading-relaxed);
   padding: var(--space-3) var(--space-4);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-surface-subtle);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
 }
 
 .syndrome-footer-note svg {
-  color: var(--color-neutral-400);
+  color: var(--color-brown-400);
   flex-shrink: 0;
   margin-top: 1px;
   width: 16px;
@@ -1047,7 +1047,7 @@ details[open] .accordion-chevron {
 /* ── 100-Disease Differential Diagnosis Section ── */
 .diff-diagnosis-section {
   background: var(--bg-surface);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--color-green-300);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   margin-bottom: var(--space-6);
@@ -1075,9 +1075,9 @@ details[open] .accordion-chevron {
   font-weight: var(--weight-bold);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--color-primary-300);
-  background: rgba(42, 144, 184, 0.15);
-  border: 1px solid var(--color-primary-600);
+  color: var(--color-green-700);
+  background: var(--color-green-50);
+  border: 1px solid var(--color-green-400);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
 }
@@ -1097,7 +1097,7 @@ details[open] .accordion-chevron {
 }
 
 .diff-title svg {
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
 }
 
 .diff-summary-text {
@@ -1110,7 +1110,7 @@ details[open] .accordion-chevron {
 /* Primary Suspicion Card */
 .diff-primary-card {
   background: var(--bg-surface-subtle);
-  border: 1.5px solid var(--color-primary-500);
+  border: 1.5px solid var(--color-green-500);
   border-radius: var(--radius-md);
   padding: var(--space-5);
   margin-bottom: var(--space-6);
@@ -1121,7 +1121,7 @@ details[open] .accordion-chevron {
   justify-content: space-between;
   align-items: flex-start;
   gap: var(--space-4);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-default);
   padding-bottom: var(--space-4);
   margin-bottom: var(--space-4);
   flex-wrap: wrap;
@@ -1144,13 +1144,13 @@ details[open] .accordion-chevron {
 }
 
 .diff-rank-badge.primary-rank {
-  background: rgba(42, 144, 184, 0.25);
-  color: var(--color-powder-200);
-  border: 1px solid var(--color-primary-400);
+  background: var(--color-green-100);
+  color: var(--color-green-800);
+  border: 1px solid var(--color-green-400);
 }
 
 .diff-rank-badge.secondary-rank {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-subtle);
   color: var(--text-secondary);
   border: 1px solid var(--border-default);
 }
@@ -1158,9 +1158,10 @@ details[open] .accordion-chevron {
 .diff-category-tag {
   font-size: var(--text-xs);
   color: var(--text-tertiary);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-surface-subtle);
   padding: 2px 8px;
   border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
 }
 
 .diff-disease-name {
@@ -1172,7 +1173,7 @@ details[open] .accordion-chevron {
 
 .diff-ayur-class {
   font-size: var(--text-xs);
-  color: var(--color-powder-300);
+  color: var(--color-green-600);
 }
 
 .diff-match-box {
@@ -1184,7 +1185,7 @@ details[open] .accordion-chevron {
   font-family: var(--font-mono);
   font-size: 2rem;
   font-weight: var(--weight-bold);
-  color: var(--color-powder-100);
+  color: var(--color-green-600);
   line-height: 1;
 }
 
@@ -1199,15 +1200,15 @@ details[open] .accordion-chevron {
 }
 
 .diff-match-tier.high-match {
-  background: rgba(42, 144, 184, 0.3);
-  color: var(--color-powder-100);
-  border: 1px solid var(--color-primary-400);
+  background: var(--color-green-100);
+  color: var(--color-green-800);
+  border: 1px solid var(--color-green-400);
 }
 
 .diff-match-tier.moderate-match {
-  background: rgba(245, 100, 119, 0.2);
-  color: var(--color-accent-300);
-  border: 1px solid var(--color-accent-500);
+  background: var(--color-gold-100);
+  color: var(--color-gold-700);
+  border: 1px solid var(--color-gold-300);
 }
 
 .diff-detail-group {
@@ -1230,9 +1231,9 @@ details[open] .accordion-chevron {
 }
 
 .chip-matched {
-  background: rgba(42, 144, 184, 0.15);
-  border: 1px solid var(--color-primary-600);
-  color: var(--color-powder-100);
+  background: var(--color-green-50);
+  border: 1px solid var(--color-green-400);
+  color: var(--color-green-800);
   font-size: var(--text-xs);
   padding: 3px 10px;
   display: inline-flex;
@@ -1244,15 +1245,15 @@ details[open] .accordion-chevron {
 .chip-matched svg {
   width: 12px;
   height: 12px;
-  color: var(--color-primary-300);
+  color: var(--color-green-500);
 }
 
 .diff-text-callout {
   font-size: var(--text-sm);
   color: var(--text-primary);
   line-height: var(--leading-relaxed);
-  background: rgba(0, 0, 0, 0.2);
-  border-left: 3px solid var(--color-primary-400);
+  background: var(--color-cream-100);
+  border-left: 3px solid var(--color-green-400);
   padding: var(--space-3) var(--space-4);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   margin: 0;
@@ -1272,8 +1273,8 @@ details[open] .accordion-chevron {
 }
 
 .diff-grid-col {
-  background: rgba(0, 0, 0, 0.15);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
   padding: var(--space-4);
 }
@@ -1291,7 +1292,7 @@ details[open] .accordion-chevron {
 }
 
 .diff-warning-list li {
-  color: var(--color-accent-300);
+  color: var(--color-saffron-700);
   margin-bottom: var(--space-1);
 }
 
@@ -1322,6 +1323,11 @@ details[open] .accordion-chevron {
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
+  transition: border-color var(--transition-fast);
+}
+
+.diff-candidate-card:hover {
+  border-color: var(--color-green-400);
 }
 
 .diff-candidate-header {
@@ -1335,7 +1341,7 @@ details[open] .accordion-chevron {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
-  color: var(--color-powder-300);
+  color: var(--color-green-600);
 }
 
 .diff-candidate-name {
@@ -1353,7 +1359,7 @@ details[open] .accordion-chevron {
 
 .diff-candidate-ayur {
   font-size: var(--text-xs);
-  color: var(--color-powder-400);
+  color: var(--color-green-600);
   margin-bottom: var(--space-2);
 }
 
@@ -1368,7 +1374,7 @@ details[open] .accordion-chevron {
 .diff-candidate-tests {
   font-size: var(--text-xxs);
   color: var(--text-muted);
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-light);
   padding-top: var(--space-2);
 }
 
@@ -1381,15 +1387,15 @@ details[open] .accordion-chevron {
 .diff-followup-box {
   display: flex;
   gap: var(--space-4);
-  background: rgba(42, 144, 184, 0.08);
-  border: 1px solid var(--color-primary-700);
+  background: var(--color-green-50);
+  border: 1px solid var(--color-green-300);
   border-radius: var(--radius-md);
   padding: var(--space-5);
   margin-top: var(--space-6);
 }
 
 .diff-followup-icon {
-  color: var(--color-primary-400);
+  color: var(--color-green-500);
   flex-shrink: 0;
 }
 
@@ -1400,7 +1406,7 @@ details[open] .accordion-chevron {
 .diff-followup-title {
   font-size: var(--text-sm);
   font-weight: var(--weight-bold);
-  color: var(--color-powder-100);
+  color: var(--color-green-800);
   margin: 0 0 var(--space-2) 0;
 }
 
