@@ -1,0 +1,126 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+% Earthy Ayurveda Color Palette
+\definecolor{ayurGreen}{HTML}{4A7C59}
+\definecolor{ayurGreenLight}{HTML}{EEF5F0}
+\definecolor{ayurSaffron}{HTML}{E07B1A}
+\definecolor{ayurSaffronLight}{HTML}{FDF6EA}
+\definecolor{ayurGold}{HTML}{C9971A}
+\definecolor{ayurBrown}{HTML}{3D2B1F}
+\definecolor{ayurMuted}{HTML}{7A5C3E}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+
+\begin{document}
+
+% Header Banner
+\begin{center}
+  {\LARGE\bfseries\color{ayurBrown} AyurVidya: Problem Statement}\\[4pt]
+  {\small\color{ayurMuted} Why Everyday Symptom Search Fails for Traditional Remedies and How We Fix It}
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{8pt}
+
+\section*{1. Background in Simple Words}
+Across India, millions of people search online for Ayurvedic home remedies when they feel sick. They usually type everyday words like \textit{``high fever, body pain, dizziness''} or local Hinglish terms like \textit{``piliya''} (jaundice) or \textit{``dast''} (diarrhea). Most existing remedy websites and basic AI search tools simply match each word separately to an herb list. While that sounds helpful, it creates serious health risks and poor search quality.
+
+\section*{2. Four Core Problems We Observed}
+\begin{enumerate}[leftmargin=1.3em, itemsep=3pt]
+  \item \textbf{Treating symptoms one by one hides serious diseases:} If a user enters \textit{``high fever, body pain, dizziness''}, a simple search gives one herb for fever and another herb for body pain. It misses the bigger picture: together, these symptoms can point to \textbf{Dengue Fever}, where delaying a blood test and a doctor's visit can be life-threatening.
+  \item \textbf{Default-disease bias (always guessing Dengue):} In our early system, general vector similarity kept returning almost the same disease and remedy list for completely unrelated inputs---for example, returning Dengue-related outputs even when the user described \textit{yellow eyes, dark urine, and pale stools} (Hepatitis/Jaundice) or \textit{nausea, vomiting, and cramps} (Gastroenteritis).
+  \item \textbf{Everyday language, typos, and negations are misunderstood:} Real users write typos (\textit{``diziness''}, \textit{``vomting''}), Hindi words (\textit{``choti mata''}, \textit{``badan dard''}), or negative statements like \textit{``cough, no fever''}. Naive keyword search treats \textit{``no fever''} as a match for fever!
+  \item \textbf{Unverified claims and hidden missing dosages:} Many health chatbots invent herb dosages or suggest home remedies even during medical emergencies (like chest pain or trouble breathing) without showing primary pharmacopoeia citations.
+\end{enumerate}
+
+\section*{3. Visual Comparison: Naive Search vs.\ AyurVidya}
+Figure~\ref{fig:problem_vs_solution} contrasts why basic symptom-to-herb search fails and how AyurVidya restructures the workflow so patient safety and disease identification always come first.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  node distance=0.35cm,
+  bad/.style={rectangle, rounded corners=3pt, draw=ayurSaffron, fill=ayurSaffronLight, text width=6.7cm, align=center, font=\footnotesize, inner sep=4.5pt},
+  good/.style={rectangle, rounded corners=3pt, draw=ayurGreen, fill=ayurGreenLight, text width=6.7cm, align=center, font=\footnotesize, inner sep=4.5pt},
+  titlebox/.style={font=\footnotesize\bfseries, align=center},
+  arrow/.style={->, >=Stealth, semithick}
+]
+% Left Column: Old Problem
+\node[titlebox, color=ayurSaffron] (lt) {Before: Naive Symptom-to-Herb Search};
+\node[bad, below=0.2cm of lt] (b1) {User types: \textit{``yellow eyes, dark urine, pale stools''} or \textit{``high fever, body pain, red spots''}};
+\node[bad, below=of b1] (b2) {No symptom weights or negation check; global similarity locks onto frequent keywords};
+\node[bad, below=of b2] (b3) {\textbf{Failure:} Repeatedly defaults to Dengue or gives isolated single-symptom herbs without doctor warnings};
+\draw[arrow, draw=ayurSaffron] (b1) -- (b2);
+\draw[arrow, draw=ayurSaffron] (b2) -- (b3);
+
+% Right Column: AyurVidya Solution
+\node[titlebox, color=ayurGreen, right=1.4cm of lt] (rt) {After: AyurVidya Safety-First Pipeline};
+\node[good, below=0.2cm of rt] (g1) {Normalizes typos, Hinglish \& negations across 118 concepts (664 rules) + screens 19 emergency red flags};
+\node[good, below=of g1] (g2) {Scores symptom combinations across \textbf{115 Indian diseases} (hallmark signs weighted $3.5\times$)};
+\node[good, below=of g2] (g3) {\textbf{Outcome:} Ranks likely diseases + lab tests first, then retrieves disease-matched CCRAS/IMPPAT remedies};
+\draw[arrow, draw=ayurGreen] (g1) -- (g2);
+\draw[arrow, draw=ayurGreen] (g2) -- (g3);
+\end{tikzpicture}
+\caption{Comparison between naive symptom-to-herb lookup and AyurVidya's disease-aware, safety-gated flow.}
+\label{fig:problem_vs_solution}
+\end{figure}
+
+\section*{4. Scope of Missing Diseases and Data Requirements}
+A reliable assistant for India cannot focus on just a handful of infections. Beyond the first 100 clinical entries (\texttt{DIS-001} to \texttt{DIS-100}), everyday illnesses common in Indian households---such as \textbf{Chickenpox}, \textbf{Measles}, \textbf{Mumps}, \textbf{Shingles}, \textbf{Pink Eye}, \textbf{Ear Infection}, \textbf{Common Cold}, \textbf{Mouth Ulcers}, \textbf{PCOS}, \textbf{Intestinal Worms}, and \textbf{Heat Stroke}---were absent. Expanding the structured dataset to \textbf{115 diseases} across all major organ systems (Figure~\ref{fig:disease_dist}) ensures that unrelated symptom groups clearly separate from one another while every remedy remains backed by official sources (\textbf{IMPPAT 2.0}, \textbf{CCRAS}, \textbf{AYUSH Portal}, and \textbf{WHO}).
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar,
+  width=12.6cm,
+  height=4.7cm,
+  bar width=9pt,
+  xlabel={\footnotesize Number of Structured Diseases in Dataset (Total = 115)},
+  ytick={0,1,2,3,4,5},
+  yticklabels={
+    {Renal, CV, Skin, Eye, Gyn \& Heat},
+    {Endocrine, Metabolic \& Nutritional},
+    {Neuro, Psych \& Musculoskeletal},
+    {Respiratory \& ENT},
+    {Hepatic, Biliary \& GI},
+    {Infectious, Vector \& Waterborne}
+  },
+  yticklabel style={font=\footnotesize, color=ayurBrown},
+  xlabel style={font=\footnotesize, color=ayurBrown},
+  xmin=0, xmax=46,
+  nodes near coords,
+  nodes near coords style={font=\footnotesize\bfseries, color=ayurBrown},
+  axis lines*=left,
+  major grid style={draw=black!10},
+  xmajorgrids=true,
+  enlarge y limits=0.14
+]
+\addplot[fill=ayurGreen, draw=ayurBrown] coordinates {
+  (13,0) (11,1) (15,2) (15,3) (22,4) (39,5)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Distribution of the 115 prevalent Indian diseases covered in AyurVidya (\texttt{DIS-001} to \texttt{DIS-115}).}
+\label{fig:disease_dist}
+\end{figure}
+
+\section*{5. Project Goal Summary}
+In short, the problem this project solves is: \textit{How do we build a simple, fast, and honest web tool that turns messy everyday symptom descriptions into accurate differential disease possibilities, flags emergencies early, and retrieves condition-specific traditional Ayurvedic remedies without fabricating dosages or medical claims?}
+
+\end{document}

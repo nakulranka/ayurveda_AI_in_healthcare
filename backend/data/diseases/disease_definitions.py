@@ -1,14 +1,15 @@
 """
 Disease Definitions Aggregator:
-Aggregates exactly 100 structured diseases prevalent in India across all required clinical categories.
-All 100 entries comply with the mandatory 26-field clinical & Ayurvedic schema.
+Aggregates 115 structured diseases prevalent in India across all required clinical categories.
+All 115 entries comply with the mandatory 26-field clinical & Ayurvedic schema.
 """
 
 from backend.data.diseases.group_1 import GROUP_1_DISEASES
 from backend.data.diseases.group_2 import GROUP_2_DISEASES
 from backend.data.diseases.group_3 import GROUP_3_DISEASES
+from backend.data.diseases.group_4 import GROUP_4_DISEASES
 
-DISEASES_LIST = GROUP_1_DISEASES + GROUP_2_DISEASES + GROUP_3_DISEASES
+DISEASES_LIST = GROUP_1_DISEASES + GROUP_2_DISEASES + GROUP_3_DISEASES + GROUP_4_DISEASES
 
 REQUIRED_FIELDS = [
     "disease_id",
@@ -40,7 +41,7 @@ REQUIRED_FIELDS = [
 ]
 
 def validate_all_diseases():
-    assert len(DISEASES_LIST) == 100, f"Expected exactly 100 diseases, got {len(DISEASES_LIST)}"
+    assert len(DISEASES_LIST) >= 100, f"Expected at least 100 diseases, got {len(DISEASES_LIST)}"
     seen_ids = set()
     seen_names = set()
     for d in DISEASES_LIST:

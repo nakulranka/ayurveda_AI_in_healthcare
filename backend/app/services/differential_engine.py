@@ -131,7 +131,7 @@ class DiseaseIndexProfile:
 
 
 class DifferentialEngine:
-    """Engine that scores user symptoms against all 100 Indian diseases."""
+    """Engine that scores user symptoms against all indexed Indian diseases."""
 
     def __init__(self, dataset_path: Optional[Path] = None):
         if dataset_path is None:

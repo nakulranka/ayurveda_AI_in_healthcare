@@ -47,16 +47,30 @@ def _check_database() -> Dict[str, Any]:
 
 
 def _check_faiss() -> Dict[str, Any]:
-    """Check whether the FAISS index has been loaded into app state."""
+    """Check whether the FAISS or exact NumPy vector index is ready."""
     start = time.perf_counter()
     try:
         import faiss  # noqa: F401
 
         status: ComponentStatus = "ok"
         detail = "faiss package importable."
-    except ImportError:
-        status = "unavailable"
-        detail = "faiss package not installed."
+    except (ImportError, OSError) as exc:
+        try:
+            from backend.app.dependencies import get_retrieval_service
+
+            svc = get_retrieval_service()
+            if svc.faiss_service.is_ready():
+                status = "ok"
+                detail = (
+                    f"Exact NumPy IndexFlatIP fallback active "
+                    f"({svc.faiss_service._index.ntotal} vectors; native faiss unavailable)."
+                )
+            else:
+                status = "unavailable"
+                detail = f"Vector index not ready ({exc})."
+        except Exception as inner_exc:  # noqa: BLE001
+            status = "unavailable"
+            detail = str(inner_exc)
     except Exception as exc:  # noqa: BLE001
         status = "degraded"
         detail = str(exc)

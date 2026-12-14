@@ -1,0 +1,352 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+
+\begin{document}
+
+\title{AyurVidya: A Safety-First Differential Diagnosis and Source-Grounded Ayurvedic Knowledge Retrieval System}
+
+\author{%
+\IEEEauthorblockN{Nakul Ranka}
+\IEEEauthorblockA{Department of Computer Science / Healthcare AI Prototype\\
+Project Repository: \href{https://github.com/nakulranka/ayurveda_AI_in_healthcare}{github.com/nakulranka/ayurveda\_AI\_in\_healthcare}}
+}
+
+\maketitle
+
+\begin{abstract}
+People in India often search online for home remedies using everyday symptom words like fever, body ache, or yellow eyes. Basic keyword or vector search tools look at each symptom separately and miss serious underlying illnesses, or recommend unverified herbs without safety warnings. This paper presents \textbf{AyurVidya}, an end-to-end web application that connects symptom understanding, clinical safety checks, differential disease ranking, and source-backed Ayurvedic knowledge retrieval. Unlike plain chatbots, AyurVidya first checks for life-threatening red flags, normalizes 118 clinical and colloquial concepts (including Hinglish expressions and spelling mistakes across 664 phrase rules), scores symptoms across \textbf{115 prevalent Indian diseases}, and only then retrieves condition-relevant traditional monographs from \textbf{61 curated records} using hybrid search (Okapi BM25 combined with 384-dimensional \texttt{all-MiniLM-L6-v2} embeddings via Reciprocal Rank Fusion). Every remedy displays its botanical name, plant part, preparation method, documented dosage (flagging missing or conflicting numbers), primary sources, and contraindications. On internal validation across all 115 diseases, the diagnostic engine achieved 96.5\% Top-1 and 100\% Top-5 recall on characteristic symptom profiles, while passing all 291 automated tests. On a 10-query botanical retrieval benchmark, hybrid fusion improved Recall@5 to 0.642 with 100\% source attribution fidelity and 0\% unsupported claims.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ayurveda, differential diagnosis, hybrid retrieval, FAISS, BM25, clinical safety, Retrieval-Augmented Generation, healthcare informatics.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Many patients look for traditional Indian home remedies before visiting a clinic. However, searching directly for symptom-to-herb matches creates two dangerous problems. First, a patient with high fever, severe headache, body pain, and dizziness might actually have \textit{Dengue Fever} rather than a harmless cold; recommending separate herbs for fever and pain delays critical blood tests. Second, generic text-similarity engines often lock onto frequent terms in small herb databases and return almost identical remedies regardless of what symptoms the user typed.
+
+\textbf{AyurVidya} solves both problems through a simple, safety-first pipeline designed for educational and research exploration:
+\begin{enumerate}
+  \item \textbf{Understand everyday language:} Handle spelling errors, Indian colloquial terms (such as \textit{piliya}, \textit{dast}, or \textit{choti mata}), and negations (such as ``no fever'').
+  \item \textbf{Screen for danger first:} Immediately stop herbal suggestions if acute emergency symptoms (like chest pain or difficulty breathing) appear.
+  \item \textbf{Rank possible diseases:} Score the symptom combination against 115 common Indian diseases to show ranked possibilities, key differences, doctor tests, and warning signs.
+  \item \textbf{Retrieve disease-matched remedies:} Search 61 curated Ayurvedic monographs using hybrid lexical + semantic ranking tied to the top clinical condition, always showing exact source references and contraindications.
+\end{enumerate}
+
+\section{Datasets and Knowledge Grounding}
+To avoid unverified or fabricated medical text, AyurVidya separates its data into two structured stores: a \textbf{115-disease clinical dataset} and a \textbf{61-monograph Ayurvedic database}.
+
+\subsection{115-Disease Clinical Dataset (\texttt{DIS-001} to \texttt{DIS-115})}
+We compiled 115 distinct, high-prevalence diseases seen across India, grouped into major clinical domains as summarized in Table~\ref{tab:dataset}. Originally built with 100 core conditions (\texttt{DIS-001} to \texttt{DIS-100}) covering vector-borne, waterborne, respiratory, digestive, liver, kidney, heart, metabolic, neurological, joint, and skin diseases, the dataset was expanded with 15 additional everyday Indian illnesses (\texttt{DIS-101} to \texttt{DIS-115}), including Chickenpox, Measles, Mumps, Shingles, Pink Eye, Middle Ear Infection, Common Cold, Mouth Ulcers, PCOS, Primary Dysmenorrhea, Yeast Infection, Pityriasis Versicolor, Intestinal Worms, Heat Stroke, and Cataract.
+
+Every single disease entry contains \textbf{26 mandatory fields}: disease ID, name, synonyms, category, description, common symptoms, less common symptoms, characteristic (hallmark) symptoms, distinguishing markers, causes, risk factors, typical symptom pairs, differential diagnoses, recommended lab tests, emergency warning signs, traditional Ayurvedic classification, primary plant, botanical name, plant part, preparation, traditional dosage, contraindications, drug interactions, primary source references, evidence quality notes, and structured remedy records.
+
+\begin{table}[t]
+\centering
+\caption{Coverage of the 115-Disease Clinical Dataset and Monograph Store}
+\label{tab:dataset}
+\small
+\begin{tabular}{@{}ll r@{}}
+\toprule
+\textbf{Layer} & \textbf{Clinical / Data Category} & \textbf{Count} \\
+\midrule
+Diseases & Infectious, Vector, Water \& Foodborne & 39 \\
+(\texttt{DIS-001} & Respiratory \& ENT Disorders & 15 \\
+to & Hepatic, Biliary \& Gastrointestinal & 22 \\
+\texttt{DIS-115}) & Endocrine, Metabolic \& Nutritional & 11 \\
+& Neurological, Psychiatric \& Musculoskeletal & 15 \\
+& Renal, Cardiovascular, Skin, Eye, Gyn \& Heat & 13 \\
+\midrule
+\textbf{Total} & \textbf{Validated 26-Field Disease Profiles} & \textbf{115} \\
+\midrule
+Knowledge & Curated Herb \& Formulation Monographs & 61 \\
+Base & SQLite Relational Tables (\texttt{ayurvidya.db}) & 14 \\
+& Dense Vector Index (\texttt{all-MiniLM-L6-v2}) & 61 $\times$ 384 \\
+& Safety Rules (\texttt{rules.yaml} red flags + rules) & 26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Curated Pharmacopoeia Database (\texttt{ayurvidya.db})}
+The remedy database stores \textbf{61 single herbs and classical formulations} across \textbf{14 relational SQLite tables} (covering plants, aliases, indications, formulations, ingredients, preparation steps, source documents, safety warnings, contraindications, and evaluation runs). Sources draw from the Indian Medicinal Plants, Phytochemistry and Therapeutics (\textbf{IMPPAT 2.0}) database \cite{imppat}, Central Council for Research in Ayurvedic Sciences (\textbf{CCRAS}) monographs \cite{ccras}, the \textbf{AYUSH Research Portal} \cite{ayush}, the \textit{Ayurvedic Pharmacopoeia of India (API)}, and classical compendia (\textit{Charaka Samhita}, \textit{Sushruta Samhita}, \textit{Ashtanga Hridaya}). Whenever sources disagree on a dosage (e.g., 1--3\,g vs.\ 3--6\,g), AyurVidya flags the conflict instead of averaging numbers, and marks undocumented fields honestly.
+
+\section{System Architecture}
+As illustrated in Fig.~\ref{fig:arch}, every user query flows sequentially through a transparent multi-stage pipeline hosted inside a FastAPI backend.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.38cm,
+  box/.style={rectangle, rounded corners=3pt, draw=black!75, fill=black!3, text width=7.5cm, align=center, font=\footnotesize, inner sep=4.5pt},
+  alert/.style={rectangle, rounded corners=3pt, draw=black!85, fill=black!8, text width=7.5cm, align=center, font=\footnotesize\bfseries, inner sep=4.5pt},
+  arrow/.style={->, >=Stealth, thick}
+]
+\node[box] (in) {\textbf{1. User Symptom Input} (English, Hinglish, typos, negations)};
+\node[box, below=of in] (norm) {\textbf{2. SymptomNormalizer} (118 canonical IDs, 664 phrase rules, negation scope)};
+\node[alert, below=of norm] (safe) {3. Red-Flag Safety Gate (19 acute terms + rules.yaml; halts remedies)};
+\node[box, below=of safe] (diff) {\textbf{4. Weighted Differential Engine} (Scores 115 diseases; Top 1--5 + tests)};
+\node[box, below=of diff] (ret) {\textbf{5. Disease-Aware Hybrid Retrieval} (BM25 + MiniLM-L6-v2 FAISS RRF, $k=60$)};
+\node[box, below=of ret] (out) {\textbf{6. Quantity Check \& Grounded UI Output} (Citations, dosages, warnings)};
+
+\draw[arrow] (in) -- (norm);
+\draw[arrow] (norm) -- (safe);
+\draw[arrow] (safe) -- (diff);
+\draw[arrow] (diff) -- (ret);
+\draw[arrow] (ret) -- (out);
+\end{tikzpicture}
+\caption{End-to-end safety-gated diagnostic and retrieval pipeline in AyurVidya.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Symptom Normalization and Negation Detection}
+Real users write informal sentences such as \textit{``diziness, high fever, lal dhabbe, no cough''}. \texttt{SymptomNormalizer} cleans conversational filler, tracks negation boundaries (\textit{``no''}, \textit{``without''}, \textit{``denies''}, \textit{``nahi hai''}) up to punctuation limits, and matches longest phrases first across \textbf{664 mappings} into \textbf{118 standardized clinical concepts} paired with Ayurvedic terms (e.g., \textit{jaundice} $\rightarrow$ \textit{Kamala}, \textit{diarrhea} $\rightarrow$ \textit{Atisara}). Negated symptoms are kept separate so they reduce rather than inflate disease scores.
+
+\subsection{Emergency Red-Flag Triage}
+Before any disease ranking or herb lookup runs, the text is scanned against \textbf{19 acute emergency keywords} (such as \textit{``chest pain''}, \textit{``difficulty breathing''}, \textit{``unconscious''}, \textit{``seizure''}, \textit{``coughing blood''}) and structured syndrome rules in \texttt{rules.yaml}. If triggered, the backend immediately returns an urgent medical alert with an empty remedy list so patients never use home remedies during a medical crisis.
+
+\subsection{Weighted 115-Disease Differential Engine}
+To prevent a single condition like Dengue from dominating unrelated inputs, every normalized query is scored simultaneously against all 115 disease profiles. Not all symptoms carry equal weight: hallmark signs count more than general ones like fatigue. For each disease $d$, the raw score $S_d$ is computed as:
+\begin{equation}
+S_d = 3.5\,N_{\text{char}} + 2.0\,N_{\text{comm}} + 0.8\,N_{\text{less}} + 1.5\,N_{\text{kw}} + B_{\text{syn}} - 3.0\,N_{\text{neg}}
+\end{equation}
+where $N_{\text{char}}$, $N_{\text{comm}}$, and $N_{\text{less}}$ count matched characteristic, common, and less-common symptoms; $N_{\text{kw}}$ counts clinical keyword overlaps; $B_{\text{syn}} = 2.0$ per matched typical symptom combination; and $N_{\text{neg}}$ penalizes explicitly denied cardinal symptoms. Scores are converted into calibrated match percentages (0--98\%) using the harmonic mean of query coverage and disease coverage combined with score ratio. The API returns the top 5 ranked candidates, matched symptoms, distinguishing features, recommended medical lab tests, red-flag signs, and doctor follow-up questions.
+
+\subsection{Hybrid Retrieval and Exact Vector Fallback}
+Once the primary condition is identified, the query is enriched with the top condition and primary botanical name to retrieve relevant remedies without drifting off-topic:
+\begin{itemize}
+  \item \textbf{Lexical Branch (BM25):} Okapi BM25 (\texttt{rank-bm25}) \cite{bm25} scores exact herb, Sanskrit, and indication word overlap.
+  \item \textbf{Semantic Branch (FAISS + MiniLM-L6-v2):} Both queries and the 61 monographs are encoded into L2-normalized 384-dimensional float32 vectors using HuggingFace \texttt{sentence-transformers/all-MiniLM-L6-v2} \cite{minilm} and searched via exact inner product (\texttt{IndexFlatIP}) \cite{faiss}. Because Windows Application Control can block native \texttt{\_swigfaiss.pyd} DLLs in restricted user environments, \texttt{FAISSService} automatically extracts the raw normalized float32 vectors from the \texttt{IxFI} binary index into a mathematically identical NumPy dot-product fallback when \texttt{faiss} cannot load.
+  \item \textbf{Fusion \& Validation:} Ranked lists are combined via Reciprocal Rank Fusion ($\text{RRF}$, $k=60$) \cite{rrf}, followed by post-retrieval dosage verification and template-based or Groq LLM grounded synthesis \cite{rag}.
+\end{itemize}
+
+\section{Web Application and User Experience}
+The frontend is a lightweight, zero-build single-page web application (HTML5, modular CSS, Vanilla JavaScript) styled with a warm \textbf{Earthy Ayurveda} palette (forest green \texttt{\#4a7c59}, warm saffron \texttt{\#e07b1a}, turmeric gold \texttt{\#c9971a}, soft cream \texttt{\#faf6f0}, and brown ink \texttt{\#3d2b1f}) with zero gradients or glowing effects. Five purpose-built views connect directly to FastAPI endpoints:
+\begin{itemize}
+  \item \textbf{Symptom Analyzer Workbench (\texttt{\#/}):} One-click clinical presets, live symptom chips from \texttt{/api/v1/symptoms/suggestions}, debounced symptom extraction preview (\texttt{/api/v1/symptoms/extract}), and session query history.
+  \item \textbf{Clinical Analysis Results (\texttt{\#/results}):} Displays pattern alerts first, primary and expandable secondary differential cards, a checkable doctor question list, filterable/sortable remedy cards, copyable citations, print view, and an interactive Red-Flag Self-Check sidebar.
+  \item \textbf{Remedy Catalog (\texttt{\#/explore}):} Paginated, searchable explorer over all 61 monographs (\texttt{/api/v1/records}) with Grid/Table toggle, dosage/safety filters, and a slide-over detail drawer.
+  \item \textbf{Methodology \& Retrieval Lab (\texttt{\#/methodology}):} Surfaces live metrics (\texttt{/api/v1/research/metrics}), component health (\texttt{/health/detailed}), and a live 3-way Keyword vs.\ Semantic vs.\ Hybrid comparison tool.
+  \item \textbf{About \& Governance (\texttt{\#/about}):} Explains clinical boundaries and system safeguards.
+\end{itemize}
+
+\section{Experimental Evaluation and Results}
+We evaluated AyurVidya across three dimensions: (1) automated software and regression tests, (2) 115-disease differential ranking accuracy, and (3) botanical retrieval and citation fidelity.
+
+\subsection{Automated Suite and Regression Checks}
+All \textbf{291 backend pytest tests} pass after the 115-disease expansion and NumPy vector fallback integration. Regression tests explicitly confirm that jaundice symptoms rank \textit{Viral Hepatitis / Jaundice} rather than \textit{Dengue Fever}, gastroenteritis symptoms rank \textit{Acute Gastroenteritis / GI infection}, and newly added conditions such as \textit{Chickenpox} (\texttt{DIS-101}, 98.0\% match), \textit{Mumps} (\texttt{DIS-103}), \textit{Conjunctivitis} (\texttt{DIS-105}), and \textit{PCOS} (\texttt{DIS-109}) rank first for their presentations. On browser unit checks (\texttt{tests/test.html}), 57/58 assertions pass (the single expected mismatch tests default \texttt{DATA\_MODE == 'mock'} while live deployment defaults to \texttt{'api'}).
+
+\subsection{115-Disease Internal Diagnostic Evaluation}
+We tested the differential engine across all 115 diseases using two query types derived from the dataset: (a) characteristic + first three common symptoms, and (b) first typical symptom combination. As shown in Table~\ref{tab:diff_results}, the target disease appeared in the \textbf{Top-5 candidates 100\% of the time} in both test sets, with \textbf{96.5\% Top-1 accuracy} on characteristic queries.
+
+\begin{table}[t]
+\centering
+\caption{Internal Differential Ranking Accuracy Across All 115 Diseases}
+\label{tab:diff_results}
+\small
+\begin{tabular}{@{}l ccc@{}}
+\toprule
+\textbf{Query Construction ($n=115$)} & \textbf{Top-1} & \textbf{Top-3} & \textbf{Top-5} \\
+\midrule
+Characteristic + Common Symptoms & 96.5\% (111) & 100.0\% (115) & 100.0\% (115) \\
+Typical Symptom Combinations & 93.0\% (107) & 99.1\% (114) & 100.0\% (115) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Botanical Remedy Retrieval Benchmark}
+We also benchmarked monograph retrieval (\texttt{eval\_pipeline.py}) on 10 curated symptom-to-plant ground-truth queries ($k=5$). Table~\ref{tab:ret_results} shows that Hybrid RRF outperforms single-method baselines in both Precision@5 (0.460) and Recall@5 (0.642), while preserving 100\% source attribution, 100\% quantity fidelity, and 0\% unsupported claims.
+
+\begin{table}[t]
+\centering
+\caption{Monograph Retrieval Benchmark ($10$ Queries, $k=5$)}
+\label{tab:ret_results}
+\small
+\begin{tabular}{@{}l ccc ccc@{}}
+\toprule
+\textbf{Method} & \textbf{P@5} & \textbf{R@5} & \textbf{MRR} & \textbf{SrcAcc} & \textbf{QtyFid} & \textbf{Unsupp} \\
+\midrule
+Keyword (BM25) & 0.400 & 0.558 & 0.783 & 1.000 & 1.000 & 0.000 \\
+Semantic (FAISS) & 0.400 & 0.550 & 0.720 & 1.000 & 1.000 & 0.000 \\
+\textbf{Hybrid (RRF)} & \textbf{0.460} & \textbf{0.642} & \textbf{0.783} & \textbf{1.000} & \textbf{1.000} & \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Ethical Scope}
+First, the 93.0\%--96.5\% Top-1 differential results measure internal consistency on queries constructed from our own 115-disease profiles; real patients write shorter or noisier descriptions, and prospective validation on anonymized clinical records remains future work. Second, AyurVidya is strictly an educational and research reference---not a certified clinical decision tool. It never claims that herbal preparations cure infectious or acute organ illnesses, and always instructs users to consult qualified physicians and undergo laboratory testing.
+
+\section{Conclusion}
+AyurVidya demonstrates how a safety-gated architecture, bilingual colloquial symptom normalization, weighted 115-disease differential scoring, and hybrid BM25 + dense vector retrieval can work together to deliver accurate disease context alongside source-verified Ayurvedic monographs. Rather than returning generic single-symptom herbs, the platform prioritizes red-flag screening, doctor tests, and transparent source attribution.
+
+\begin{thebibliography}{9}
+\bibitem{imppat} K.~Mohanraj \textit{et al.}, ``IMPPAT: A curated database of Indian Medicinal Plants, Phytochemistry and Therapeutics,'' \textit{Scientific Reports}, vol.~8, no.~4329, 2018. \url{https://cb.imsc.res.in/imppat/}
+\bibitem{ccras} Central Council for Research in Ayurvedic Sciences (CCRAS), Ministry of AYUSH, Govt.\ of India, \textit{Ayurvedic Research Monographs and Clinical Guidelines}. \url{https://ccras.nic.in/}
+\bibitem{ayush} Ministry of AYUSH, Govt.\ of India, \textit{AYUSH Research Portal \& The Ayurvedic Pharmacopoeia of India (API)}. \url{https://ayushportal.nic.in/}
+\bibitem{who} World Health Organization (WHO), \textit{Health Topics and Infectious Disease Clinical Fact Sheets}. \url{https://www.who.int/health-topics}
+\bibitem{minilm} W.~Wang \textit{et al.}, ``MiniLM: Deep self-attention distillation for task-agnostic compression of pre-trained transformers,'' in \textit{Proc. NeurIPS}, 2020.
+\bibitem{faiss} J.~Johnson, M.~Douze, and H.~J\'egou, ``Billion-scale similarity search with GPUs,'' \textit{IEEE Trans. Big Data}, vol.~7, no.~3, pp.~535--547, 2021.
+\bibitem{rrf} G.~V.~Cormack, C.~L.~A.~Clarke, and S.~Buettcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' in \textit{Proc. ACM SIGIR}, 2009, pp.~758--759.
+\bibitem{rag} P.~Lewis \textit{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \textit{Proc. NeurIPS}, 2020.
+\bibitem{bm25} S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \textit{Found. Trends Inf. Retr.}, vol.~3, no.~4, pp.~333--389, 2009.
+\end{thebibliography}
+
+\clearpage
+\onecolumn
+\appendices
+\section{Complete Reference Links for All 115 Diseases (\texttt{DIS-001}--\texttt{DIS-115})}
+\label{app:diseases}
+\noindent Every condition in AyurVidya (\texttt{backend/data/diseases/diseases\_100.json}) maps to its primary documented Ayurvedic/clinical source and external reference portals.
+
+\vspace{0.6em}
+{\scriptsize\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabular}{@{}p{1.2cm} p{3.3cm} p{2.3cm} p{4.8cm} p{3.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Disease / Condition} & \textbf{Category} & \textbf{Primary Documented Reference} & \textbf{Reference Links} \\
+\midrule
+DIS-001 & Dengue Fever & Vector-borne & CCRAS Clinical Guidelines for Management of Dengue & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Dengue+Fever}{PubMed} \\
+DIS-002 & Malaria & Vector-borne & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Malaria}{PubMed} \\
+DIS-003 & Chikungunya & Vector-borne & CCRAS Clinical Evaluation of Ayurveda in Post-Chikung... & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Chikungunya}{PubMed} \\
+DIS-004 & Typhoid Fever & Waterborne & Charaka Samhita, Chikitsa Sthana, Jwara Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Typhoid+Fever}{PubMed} \\
+DIS-005 & Pulmonary Tuberculosis & Infectious & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Pulmonary+Tuberculosis}{PubMed} \\
+DIS-006 & Leptospirosis & Infectious & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Leptospirosis}{PubMed} \\
+DIS-007 & Lymphatic Filariasis & Vector-borne & Sushruta Samhita, Nidana \& Chikitsa Sthana: Shlipada... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Lymphatic+Filariasis}{PubMed} \\
+DIS-008 & Visceral Leishmaniasis & Vector-borne & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Visceral+Leishmaniasis}{PubMed} \\
+DIS-009 & Japanese Encephalitis & Vector-borne & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Japanese+Encephalitis}{PubMed} \\
+DIS-010 & Scrub Typhus & Vector-borne & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Scrub+Typhus}{PubMed} \\
+DIS-011 & Leprosy & Infectious & Sushruta Samhita, Chikitsa Sthana, Kushtha Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Leprosy}{PubMed} \\
+DIS-012 & Rabies & Infectious & WHO Guidelines on Rabies Prophylaxis & \href{https://www.who.int/health-topics}{WHO}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Rabies}{PubMed} \\
+DIS-013 & Cholera & Waterborne & Bhaishajya Ratnavali, Visuchika Chikitsa & \href{https://www.who.int/health-topics}{WHO}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Cholera}{PubMed} \\
+DIS-014 & Acute Gastroenteritis & Gastrointestinal & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acute+Gastroenteritis}{PubMed} \\
+DIS-015 & Food Poisoning & Foodborne & Charaka Samhita, Sutra Sthana, Annapanavidhi & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Food+Poisoning}{PubMed} \\
+DIS-016 & Amoebiasis & Foodborne & Ayurvedic Pharmacopoeia of India, Part I, Vol IV & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Amoebiasis}{PubMed} \\
+DIS-017 & Bacillary Dysentery & Foodborne & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Bacillary+Dysentery}{PubMed} \\
+DIS-018 & Giardiasis & Waterborne & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Giardiasis}{PubMed} \\
+DIS-019 & Viral Hepatitis A & Foodborne & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Viral+Hepatitis}{PubMed} \\
+DIS-020 & Viral Hepatitis E & Waterborne & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Viral+Hepatitis}{PubMed} \\
+DIS-021 & Paratyphoid Fever & Foodborne & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Paratyphoid+Fever}{PubMed} \\
+DIS-022 & Traveler's Diarrhea & Foodborne & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Traveler+Diarrhea}{PubMed} \\
+DIS-023 & Influenza & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Influenza}{PubMed} \\
+DIS-024 & COVID-19 & Respiratory & National Clinical Management Protocol based on Ayurve... & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=COVID+19}{PubMed} \\
+DIS-025 & Pneumonia & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol IV & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Pneumonia}{PubMed} \\
+DIS-026 & Acute Bronchitis & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acute+Bronchitis}{PubMed} \\
+DIS-027 & COPD & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=COPD}{PubMed} \\
+DIS-028 & Bronchial Asthma & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Bronchial+Asthma}{PubMed} \\
+DIS-029 & Allergic Rhinitis & Respiratory & Bhaishajya Ratnavali, Shiro Roga Chikitsa & \href{https://ccras.nic.in/}{CCRAS}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Allergic+Rhinitis}{PubMed} \\
+DIS-030 & Sinusitis & Respiratory & Chakradatta, Nasaroga Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Sinusitis}{PubMed} \\
+DIS-031 & Pharyngitis \& Tonsillitis & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Pharyngitis+Tonsillitis}{PubMed} \\
+DIS-032 & Laryngitis & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Laryngitis}{PubMed} \\
+DIS-033 & Bronchiectasis & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Bronchiectasis}{PubMed} \\
+DIS-034 & Pleurisy & Respiratory & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Pleurisy}{PubMed} \\
+DIS-035 & Viral Hepatitis B & Hepatic & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Viral+Hepatitis}{PubMed} \\
+DIS-036 & Viral Hepatitis C & Hepatic & Ayurvedic Pharmacopoeia of India, Part I, Vol II & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Viral+Hepatitis}{PubMed} \\
+DIS-037 & Jaundice & Hepatic & Charaka Samhita, Chikitsa Sthana, Pandu-Kamala Chikitsa & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Jaundice}{PubMed} \\
+DIS-038 & Alcoholic Liver Disease & Hepatic & Charaka Samhita, Chikitsa Sthana, Madatyaya Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Alcoholic+Liver+Disease}{PubMed} \\
+DIS-039 & Fatty Liver Disease & Hepatic & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Fatty+Liver+Disease}{PubMed} \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+\noindent\begin{tabular}{@{}p{1.2cm} p{3.3cm} p{2.3cm} p{4.8cm} p{3.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Disease / Condition} & \textbf{Category} & \textbf{Primary Documented Reference} & \textbf{Reference Links} \\
+\midrule
+DIS-040 & Liver Cirrhosis & Hepatic & Charaka Samhita, Chikitsa Sthana, Udara Roga Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Liver+Cirrhosis}{PubMed} \\
+DIS-041 & Gallstone Disease & Biliary & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Gallstone+Disease}{PubMed} \\
+DIS-042 & Acute Cholecystitis & Biliary & Sushruta Samhita, Sharira \& Chikitsa Sthana: Ashmari... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acute+Cholecystitis}{PubMed} \\
+DIS-043 & Acute Pancreatitis & Gastrointestinal & International Association of Pancreatology (IAP) / AP... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acute+Pancreatitis}{PubMed} \\
+DIS-044 & Chronic Pancreatitis & Gastrointestinal & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Chronic+Pancreatitis}{PubMed} \\
+DIS-045 & GERD & Gastrointestinal & Charaka Samhita, Chikitsa Sthana, Grahani-Amlapitta & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=GERD}{PubMed} \\
+DIS-046 & Peptic Ulcer Disease & Gastrointestinal & Charaka Samhita, Chikitsa Sthana, Grahani & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Peptic+Ulcer+Disease}{PubMed} \\
+DIS-047 & Gastritis & Gastrointestinal & Charaka Samhita, Sutra Sthana, Shadvirechana Shatashr... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Gastritis}{PubMed} \\
+DIS-048 & Irritable Bowel Syndrome & Gastrointestinal & Charaka Samhita, Chikitsa Sthana, Grahani Dosha Chikitsa & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Irritable+Bowel+Syndrome}{PubMed} \\
+DIS-049 & Acute Appendicitis & Gastrointestinal & Sushruta Samhita, Nidana \& Chikitsa Sthana: Vidradhi... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acute+Appendicitis}{PubMed} \\
+DIS-050 & Ulcerative Colitis & Gastrointestinal & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Ulcerative+Colitis}{PubMed} \\
+DIS-051 & Crohn's Disease & Gastrointestinal & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Crohn+Disease}{PubMed} \\
+DIS-052 & Celiac Disease & Gastrointestinal & Charaka Samhita, Sutra Sthana: Asatmya Vichara & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Celiac+Disease}{PubMed} \\
+DIS-053 & Hemorrhoids & Colorectal & Charaka Samhita, Chikitsa Sthana, Arsha Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Hemorrhoids}{PubMed} \\
+DIS-054 & Anal Fissure & Colorectal & Bhaishajya Ratnavali, Vrana-Shotha Chikitsa & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Anal+Fissure}{PubMed} \\
+DIS-055 & Urinary Tract Infection & Renal \& Urological & Charaka Samhita, Chikitsa Sthana, Mutrakricchra Chikitsa & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Urinary+Tract+Infection}{PubMed} \\
+DIS-056 & Kidney Stones & Renal \& Urological & Sushruta Samhita, Chikitsa Sthana, Ashmari Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Kidney+Stones}{PubMed} \\
+DIS-057 & Acute Pyelonephritis & Renal \& Urological & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acute+Pyelonephritis}{PubMed} \\
+DIS-058 & Chronic Kidney Disease & Renal \& Urological & Kidney Disease: Improving Global Outcomes (KDIGO) Cli... & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Chronic+Kidney+Disease}{PubMed} \\
+DIS-059 & Benign Prostatic Hyperplasia & Renal \& Urological & Charaka Samhita, Siddhi Sthana, Mutradosha & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Benign+Prostatic+Hyperplasia}{PubMed} \\
+DIS-060 & Glomerulonephritis & Renal \& Urological & Charaka Samhita, Chikitsa Sthana, Mutrakricchra & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Glomerulonephritis}{PubMed} \\
+DIS-061 & Interstitial Cystitis & Renal \& Urological & Charaka Samhita, Chikitsa Sthana, Mutrakricchra & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Interstitial+Cystitis}{PubMed} \\
+DIS-062 & Hypertension & Cardiovascular & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Hypertension}{PubMed} \\
+DIS-063 & Coronary Artery Disease & Cardiovascular & Charaka Samhita, Chikitsa Sthana, Hridroga & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Coronary+Artery+Disease}{PubMed} \\
+DIS-064 & Heart Attack & Cardiovascular & American College of Cardiology / AHA Guidelines for t... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Heart+Attack}{PubMed} \\
+DIS-065 & Heart Failure & Cardiovascular & ESC Guidelines for the Diagnosis and Treatment of Acu... & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Heart+Failure}{PubMed} \\
+DIS-066 & Cardiac Arrhythmia & Cardiovascular & Ayurvedic Pharmacopoeia of India, Part I, Vol I & \href{https://ccras.nic.in/}{CCRAS}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Cardiac+Arrhythmia}{PubMed} \\
+DIS-067 & Peripheral Artery Disease & Cardiovascular & Charaka Samhita, Chikitsa Sthana, Vatarakta Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Peripheral+Artery+Disease}{PubMed} \\
+DIS-068 & Type 2 Diabetes Mellitus & Endocrine \& Metabolic & Charaka Samhita, Chikitsa Sthana, Prameha Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Type+Diabetes+Mellitus}{PubMed} \\
+DIS-069 & Type 1 Diabetes Mellitus & Endocrine \& Metabolic & Charaka Samhita, Nidana Sthana, Prameha Nidana & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Type+Diabetes+Mellitus}{PubMed} \\
+DIS-070 & Hypothyroidism & Endocrine \& Metabolic & Sharangadhara Samhita, Madhyama Khanda, Vati Kalpana & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Hypothyroidism}{PubMed} \\
+DIS-071 & Hyperthyroidism \& Graves' Disease & Endocrine \& Metabolic & Charaka Samhita, Chikitsa Sthana, Medhya Rasayana & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Hyperthyroidism+Graves+Disease}{PubMed} \\
+DIS-072 & Iron Deficiency Anemia & Nutritional \& Hematological & Charaka Samhita, Chikitsa Sthana, Pandu Roga Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Iron+Deficiency+Anemia}{PubMed} \\
+DIS-073 & Vitamin D Deficiency & Nutritional \& Metabolic & Bhavaprakasha Nighantu, Guduchyadi Varga & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Vitamin+Deficiency}{PubMed} \\
+DIS-074 & Vitamin B12 Deficiency & Nutritional \& Neurological & Charaka Samhita, Chikitsa Sthana, Rasayana Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Vitamin+B12+Deficiency}{PubMed} \\
+DIS-075 & Gout \& Hyperuricemia & Metabolic \& Musculoskeletal & Charaka Samhita, Chikitsa Sthana, Vatarakta Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Gout+Hyperuricemia}{PubMed} \\
+DIS-076 & Dyslipidemia \& Hypercholesterolemia & Cardiovascular \& Metabolic & Charaka Samhita, Sutra Sthana, Ashtau Ninditiya Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Dyslipidemia+Hypercholesterolemia}{PubMed} \\
+DIS-077 & Obesity \& Metabolic Syndrome & Endocrine \& Metabolic & Charaka Samhita, Sutra Sthana, Ashtau Ninditiya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Obesity+Metabolic+Syndrome}{PubMed} \\
+DIS-078 & Migraine & Neurological & Charaka Samhita, Siddhi Sthana, Shiroroga Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Migraine}{PubMed} \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+\noindent\begin{tabular}{@{}p{1.2cm} p{3.3cm} p{2.3cm} p{4.8cm} p{3.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Disease / Condition} & \textbf{Category} & \textbf{Primary Documented Reference} & \textbf{Reference Links} \\
+\midrule
+DIS-079 & Tension-Type Headache & Neurological & Charaka Samhita, Sutra Sthana, Kiyatshirasiya Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Tension+Type+Headache}{PubMed} \\
+DIS-080 & Cluster Headache & Neurological & Sushruta Samhita, Uttara Tantra, Shiroroga Pratishedha & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Cluster+Headache}{PubMed} \\
+DIS-081 & Benign Paroxysmal Positional Vertigo \& Vestibular Dysfunction & Neurological \& Otological & Charaka Samhita, Sutra Sthana, Roganishchaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Benign+Paroxysmal+Positional+Vertigo+Vestibular}{PubMed} \\
+DIS-082 & Bell's Palsy \& Facial Nerve Palsy & Neurological & Charaka Samhita, Chikitsa Sthana, Vatavyadhi Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Bell+Palsy+Facial+Nerve+Palsy}{PubMed} \\
+DIS-083 & Sciatica \& Lumbar Radiculopathy & Neurological \& Musculoskeletal & Charaka Samhita, Chikitsa Sthana, Vatavyadhi Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Sciatica+Lumbar+Radiculopathy}{PubMed} \\
+DIS-084 & Generalized Anxiety Disorder & Psychiatric \& Neurological & Charaka Samhita, Sharira Sthana, Manasika Roga & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Generalized+Anxiety+Disorder}{PubMed} \\
+DIS-085 & Major Depressive Disorder & Psychiatric & Charaka Samhita, Sutra Sthana, Ashtodariya Adhyaya ('... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Major+Depressive+Disorder}{PubMed} \\
+DIS-086 & Primary Insomnia \& Sleep Disorders & Psychiatric \& Neurological & Charaka Samhita, Sutra Sthana, Yajjapurushiya Adhyaya... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Primary+Insomnia+Sleep+Disorders}{PubMed} \\
+DIS-087 & Osteoarthritis & Musculoskeletal & Charaka Samhita, Chikitsa Sthana, Vatavyadhi Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Osteoarthritis}{PubMed} \\
+DIS-088 & Rheumatoid Arthritis & Musculoskeletal \& Autoimmune & Madhava Nidana, Amavata Nidana Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Rheumatoid+Arthritis}{PubMed} \\
+DIS-089 & Cervical Spondylosis & Musculoskeletal \& Neurological & Charaka Samhita, Chikitsa Sthana, Vatavyadhi Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Cervical+Spondylosis}{PubMed} \\
+DIS-090 & Lumbar Spondylosis \& Chronic Low Back Pain & Musculoskeletal & Charaka Samhita, Chikitsa Sthana, Vatavyadhi Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Lumbar+Spondylosis+Chronic+Low+Back}{PubMed} \\
+DIS-091 & Fibromyalgia \& Central Sensitization & Musculoskeletal \& Neurological & Charaka Samhita, Chikitsa Sthana, Vatavyadhi Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Fibromyalgia+Central+Sensitization}{PubMed} \\
+DIS-092 & Adhesive Capsulitis / Frozen Shoulder & Musculoskeletal & Sushruta Samhita, Nidana Sthana, Vatavyadhi Nidana & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Adhesive+Capsulitis+Frozen+Shoulder}{PubMed} \\
+DIS-093 & Osteoporosis & Musculoskeletal \& Metabolic & Charaka Samhita, Sutra Sthana, Kiyatshirasiya Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Osteoporosis}{PubMed} \\
+DIS-094 & Atopic Dermatitis \& Eczema & Dermatological & Charaka Samhita, Chikitsa Sthana, Kushta Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Atopic+Dermatitis+Eczema}{PubMed} \\
+DIS-095 & Plaque Psoriasis & Dermatological \& Autoimmune & Charaka Samhita, Chikitsa Sthana, Kushta Adhyaya & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Plaque+Psoriasis}{PubMed} \\
+DIS-096 & Scabies Infestation & Dermatological \& Infectious & Charaka Samhita, Chikitsa Sthana, Krmi Rogadhikara & \href{https://www.who.int/health-topics}{WHO}, \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Scabies+Infestation}{PubMed} \\
+DIS-097 & Tinea Infection / Ringworm & Dermatological \& Infectious & Charaka Samhita, Chikitsa Sthana, Kushta Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Tinea+Infection+Ringworm}{PubMed} \\
+DIS-098 & Urticaria \& Angioedema & Dermatological \& Allergic & Madhava Nidana, Sheetapitta-Udarda-Kotha Nidana & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Urticaria+Angioedema}{PubMed} \\
+DIS-099 & Acne Vulgaris & Dermatological & Sushruta Samhita, Nidana Sthana, Kshudra Roga Nidana & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acne+Vulgaris}{PubMed} \\
+DIS-100 & Vitiligo & Dermatological \& Autoimmune & Charaka Samhita, Chikitsa Sthana, Shwitra Chikitsa & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Vitiligo}{PubMed} \\
+DIS-101 & Chickenpox (Varicella) & Infectious & Madhava Nidana, Masurika Nidana (Classical Exanthemat... & \href{https://ccras.nic.in/}{CCRAS}, \href{https://www.who.int/health-topics}{WHO}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Chickenpox+Varicella}{PubMed} \\
+DIS-102 & Measles (Rubeola) & Infectious & Madhava Nidana, Masurika \& Romantika Nidana & \href{https://www.who.int/health-topics}{WHO}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Measles+Rubeola}{PubMed} \\
+DIS-103 & Mumps (Infectious Parotitis) & Infectious & Sushruta Samhita, Nidana Sthana (Karnamula Shotha) & \href{https://www.who.int/health-topics}{WHO}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Mumps+Infectious+Parotitis}{PubMed} \\
+DIS-104 & Herpes Zoster (Shingles) & Infectious & Charaka Samhita, Chikitsa Sthana, Visarpa Chikitsa & \href{https://ccras.nic.in/}{CCRAS}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Herpes+Zoster+Shingles}{PubMed} \\
+DIS-105 & Conjunctivitis (Pink Eye) & Ophthalmological & Sushruta Samhita, Uttara Tantra (Abhishyanda Pratishe... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Conjunctivitis+Pink+Eye}{PubMed} \\
+DIS-106 & Acute Otitis Media (Middle Ear Infection) & Respiratory & Sushruta Samhita, Uttara Tantra (Karna Roga Pratishedha) & \href{https://www.who.int/health-topics}{WHO}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Acute+Otitis+Media+Middle+Ear}{PubMed} \\
+DIS-107 & Common Cold (Viral Nasopharyngitis) & Respiratory & Ministry of AYUSH Immunity \& Pratishyaya Advisory & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Common+Cold+Viral+Nasopharyngitis}{PubMed} \\
+DIS-108 & Aphthous Stomatitis \& Mouth Ulcers & Gastrointestinal & Sushruta Samhita, Nidana Sthana (Mukha Roga) & \href{https://ccras.nic.in/}{CCRAS}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Aphthous+Stomatitis+Mouth+Ulcers}{PubMed} \\
+DIS-109 & Polycystic Ovary Syndrome (PCOS) & Endocrine \& Gynecological & Sushruta Samhita, Sharira \& Sutra Sthana (Artava Ksh... & \href{https://ccras.nic.in/}{CCRAS}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Polycystic+Ovary+Syndrome+PCOS}{PubMed} \\
+DIS-110 & Primary Dysmenorrhea (Menstrual Cramps) & Gynecological & Charaka Samhita, Chikitsa Sthana, Yonivyapad & \href{https://ccras.nic.in/}{CCRAS}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Primary+Dysmenorrhea+Menstrual+Cramps}{PubMed} \\
+DIS-111 & Vulvovaginal Candidiasis (Yeast Infection) & Gynecological & Charaka Samhita, Chikitsa Sthana (Kaphaja Yonivyapad) & \href{https://ccras.nic.in/}{CCRAS}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Vulvovaginal+Candidiasis+Yeast+Infection}{PubMed} \\
+DIS-112 & Pityriasis Versicolor (Tinea Versicolor) & Dermatological & Charaka Samhita, Chikitsa Sthana, Kushta Chikitsa (Si... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Pityriasis+Versicolor+Tinea+Versicolor}{PubMed} \\
+DIS-113 & Intestinal Helminthiasis (Worm Infestation) & Gastrointestinal & Charaka Samhita, Vimana Sthana, Krimi Vimana & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Intestinal+Helminthiasis+Worm+Infestation}{PubMed} \\
+DIS-114 & Heat Exhaustion \& Heat Stroke & Environmental & National Disaster Management Authority (NDMA) Heatwav... & \href{https://ayushportal.nic.in/}{AYUSH}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Heat+Exhaustion+Heat+Stroke}{PubMed} \\
+DIS-115 & Cataract & Ophthalmological & Sushruta Samhita, Uttara Tantra (Timira \& Linganasha) & \href{https://www.who.int/health-topics}{WHO}, \href{https://pubmed.ncbi.nlm.nih.gov/?term=Cataract}{PubMed} \\
+\bottomrule
+\end{tabular}
+}
+
+\end{document}

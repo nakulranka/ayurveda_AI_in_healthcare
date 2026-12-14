@@ -41,9 +41,9 @@ def test_client():
 
 # ── PART 1: Dataset Integrity & Schema Compliance (Tests 1-2) ──
 
-def test_dataset_contains_exactly_100_distinct_diseases(all_100_diseases):
-    """Verify exact count of 100 distinct diseases with no duplicate IDs or names."""
-    assert len(all_100_diseases) == 100, f"Expected 100 diseases, got {len(all_100_diseases)}"
+def test_dataset_contains_exactly_115_distinct_diseases(all_100_diseases):
+    """Verify exact count of 115 distinct diseases with no duplicate IDs or names."""
+    assert len(all_100_diseases) == 115, f"Expected 115 diseases, got {len(all_100_diseases)}"
     seen_ids = set()
     seen_names = set()
     for d in all_100_diseases:
@@ -131,6 +131,32 @@ def test_case_4_rheumatoid_arthritis_identification():
     assert result.primary_diagnosis is not None
     assert result.primary_diagnosis.disease_name == "Rheumatoid Arthritis"
     assert result.primary_diagnosis.disease_id == "DIS-088"
+
+
+def test_case_5_chickenpox_identification():
+    """Itchy fluid-filled blisters with fever must identify Chickenpox (Varicella)."""
+    query = "fever, itchy fluid-filled blisters on red base, body ache, generalized itching"
+    result = differential_engine.diagnose(query)
+
+    assert result.primary_diagnosis is not None
+    assert result.primary_diagnosis.disease_id == "DIS-101"
+    assert result.primary_diagnosis.disease_name == "Chickenpox (Varicella)"
+    assert result.primary_diagnosis.match_percentage >= 65.0
+
+
+def test_case_6_mumps_and_conjunctivitis_and_pcos():
+    """Additional common Indian diseases DIS-103, DIS-105, DIS-109 must rank #1."""
+    mumps = differential_engine.diagnose("painful swelling of cheeks and jawline, pain when chewing, mild fever")
+    assert mumps.primary_diagnosis is not None
+    assert mumps.primary_diagnosis.disease_id == "DIS-103"
+
+    pink_eye = differential_engine.diagnose("redness in one or both eyes, sticky eye discharge, eyelids stuck together with crusting")
+    assert pink_eye.primary_diagnosis is not None
+    assert pink_eye.primary_diagnosis.disease_id == "DIS-105"
+
+    pcos = differential_engine.diagnose("irregular periods, excess facial hair, abdominal weight gain, persistent acne")
+    assert pcos.primary_diagnosis is not None
+    assert pcos.primary_diagnosis.disease_id == "DIS-109"
 
 
 # ── PART 3: Symptom Normalization & Preprocessing (Tests 7-23) ──

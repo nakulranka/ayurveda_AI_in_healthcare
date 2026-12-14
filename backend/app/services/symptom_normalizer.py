@@ -578,6 +578,82 @@ CANONICAL_SYMPTOMS: Dict[str, Dict[str, str]] = {
         "ayurvedic_name": "Alarka Vishaja Lakshana",
         "category": "Neurological/Infectious",
     },
+    # Additional Common Indian Conditions (DIS-101 to DIS-115)
+    "vesicular_blisters": {
+        "canonical_name": "itchy fluid-filled blisters in crops (varicella vesicles)",
+        "ayurvedic_name": "Laghu Masurika Sphota",
+        "category": "Infectious/Viral",
+    },
+    "koplik_maculopapular_rash": {
+        "canonical_name": "Koplik spots & descending blotchy red rash",
+        "ayurvedic_name": "Romantika Raga-Pidika",
+        "category": "Infectious/Viral",
+    },
+    "parotid_swelling": {
+        "canonical_name": "painful swelling of cheeks/jaw below ears (parotid swelling)",
+        "ayurvedic_name": "Karnamula Shotha / Pashanagardabha",
+        "category": "Infectious/ENT",
+    },
+    "dermatomal_blisters": {
+        "canonical_name": "painful burning unilateral band-like cluster of blisters",
+        "ayurvedic_name": "Kaksha / Visarpa Sphota",
+        "category": "Neurological/Dermatological",
+    },
+    "conjunctivitis_discharge": {
+        "canonical_name": "red pink eyes with sticky discharge and crusted eyelids",
+        "ayurvedic_name": "Netrabhishyanda",
+        "category": "Ophthalmological",
+    },
+    "ear_pain": {
+        "canonical_name": "throbbing ear pain (otalgia) with muffled hearing or discharge",
+        "ayurvedic_name": "Karnashoola",
+        "category": "ENT",
+    },
+    "common_cold_coryza": {
+        "canonical_name": "runny/stuffy nose, sneezing, and mild scratchy throat",
+        "ayurvedic_name": "Pratishyaya",
+        "category": "Respiratory/Viral",
+    },
+    "mouth_ulcers": {
+        "canonical_name": "painful white/yellow mouth ulcers or canker sores",
+        "ayurvedic_name": "Mukhapaka",
+        "category": "Oral/Gastrointestinal",
+    },
+    "irregular_periods": {
+        "canonical_name": "irregular or missed menstrual periods with excess facial hair",
+        "ayurvedic_name": "Artava Kshaya / Nashtartava",
+        "category": "Endocrine/Gynecological",
+    },
+    "menstrual_cramps": {
+        "canonical_name": "cramping lower abdominal pain during menstruation",
+        "ayurvedic_name": "Kashtartava",
+        "category": "Gynecological",
+    },
+    "vaginal_yeast_discharge": {
+        "canonical_name": "thick white curdy vaginal discharge with vulvar itching",
+        "ayurvedic_name": "Shweta Pradara (Kaphaja)",
+        "category": "Gynecological",
+    },
+    "tinea_versicolor_patches": {
+        "canonical_name": "fine powdery scaly pale or tan patches on chest/back/neck",
+        "ayurvedic_name": "Sidhma Kushta",
+        "category": "Dermatological/Fungal",
+    },
+    "intestinal_worms": {
+        "canonical_name": "nocturnal perianal itching or visible intestinal worms in stool",
+        "ayurvedic_name": "Koshthagata Krimi",
+        "category": "Gastrointestinal/Parasitic",
+    },
+    "heat_stroke_symptoms": {
+        "canonical_name": "extreme body heat after sun exposure with dizziness or cramps",
+        "ayurvedic_name": "Atapavyapat / Ushnavata",
+        "category": "Environmental/Emergency",
+    },
+    "cloudy_vision": {
+        "canonical_name": "gradual painless cloudy vision with glare or halos around lights",
+        "ayurvedic_name": "Timira / Linganasha",
+        "category": "Ophthalmological",
+    },
 }
 
 
@@ -1164,6 +1240,143 @@ PHRASE_MAPPINGS: List[Tuple[str, str]] = [
     ("itchy skin", "itching"),
     ("pruritus", "itching"),
     ("khujli", "itching"),
+
+    # ── Additional Common Indian Diseases (DIS-101 to DIS-115) ──
+    # Chickenpox (Varicella)
+    ("pleomorphic vesicular rash", "vesicular_blisters"),
+    ("rash appearing in successive crops", "vesicular_blisters"),
+    ("dewdrop on a rose petal", "vesicular_blisters"),
+    ("itchy fluid-filled blisters", "vesicular_blisters"),
+    ("itchy fluid filled blisters", "vesicular_blisters"),
+    ("fluid-filled blisters", "vesicular_blisters"),
+    ("fluid filled blisters", "vesicular_blisters"),
+    ("watery blisters", "vesicular_blisters"),
+    ("itchy blisters", "vesicular_blisters"),
+    ("vesicular rash", "vesicular_blisters"),
+    ("blisters on a red base", "vesicular_blisters"),
+    ("pani wale chhale", "vesicular_blisters"),
+    ("choti mata", "vesicular_blisters"),
+    ("chicken pox", "vesicular_blisters"),
+    ("chickenpox", "vesicular_blisters"),
+    ("varicella", "vesicular_blisters"),
+
+    # Measles
+    ("koplik spots", "koplik_maculopapular_rash"),
+    ("blotchy red rash spreading downward", "koplik_maculopapular_rash"),
+    ("maculopapular blotchy red rash", "koplik_maculopapular_rash"),
+    ("khasra", "koplik_maculopapular_rash"),
+    ("measles", "koplik_maculopapular_rash"),
+
+    # Mumps
+    ("painful swelling of cheeks and jawline", "parotid_swelling"),
+    ("parotid gland swelling", "parotid_swelling"),
+    ("parotid swelling", "parotid_swelling"),
+    ("swollen cheeks", "parotid_swelling"),
+    ("swollen jawline", "parotid_swelling"),
+    ("pain when chewing or swallowing sour foods", "parotid_swelling"),
+    ("kanphed", "parotid_swelling"),
+    ("mumps", "parotid_swelling"),
+
+    # Herpes Zoster (Shingles)
+    ("unilateral dermatomal cluster of painful vesicular blisters", "dermatomal_blisters"),
+    ("painful unilateral band-like cluster of fluid-filled blisters", "dermatomal_blisters"),
+    ("blisters on one side of body", "dermatomal_blisters"),
+    ("burning pain on one side", "dermatomal_blisters"),
+    ("herpes zoster", "dermatomal_blisters"),
+    ("shingles", "dermatomal_blisters"),
+
+    # Conjunctivitis
+    ("sticky yellow-green or watery eye discharge", "conjunctivitis_discharge"),
+    ("eyelids stuck together with crusting", "conjunctivitis_discharge"),
+    ("gritty burning or sandy sensation in eyes", "conjunctivitis_discharge"),
+    ("redness in one or both eyes", "conjunctivitis_discharge"),
+    ("sticky eye discharge", "conjunctivitis_discharge"),
+    ("crusted eyelids", "conjunctivitis_discharge"),
+    ("pink eye", "conjunctivitis_discharge"),
+    ("conjunctivitis", "conjunctivitis_discharge"),
+    ("aankh aana", "conjunctivitis_discharge"),
+
+    # Otitis Media
+    ("throbbing earache", "ear_pain"),
+    ("muffled hearing", "ear_pain"),
+    ("pus draining from the ear", "ear_pain"),
+    ("ear infection", "ear_pain"),
+    ("earache", "ear_pain"),
+    ("ear pain", "ear_pain"),
+    ("otalgia", "ear_pain"),
+    ("kaan dard", "ear_pain"),
+    ("kaan me dard", "ear_pain"),
+
+    # Common Cold
+    ("runny or stuffy nose", "common_cold_coryza"),
+    ("mild scratchy or sore throat", "common_cold_coryza"),
+    ("sardi zukam", "common_cold_coryza"),
+    ("common cold", "common_cold_coryza"),
+    ("zukam", "common_cold_coryza"),
+
+    # Mouth Ulcers
+    ("painful round white or yellow ulcers inside mouth", "mouth_ulcers"),
+    ("burning pain inside mouth", "mouth_ulcers"),
+    ("mouth ulcers", "mouth_ulcers"),
+    ("canker sores", "mouth_ulcers"),
+    ("muh ke chhale", "mouth_ulcers"),
+    ("stomatitis", "mouth_ulcers"),
+
+    # PCOS
+    ("irregular, infrequent, or missed menstrual periods", "irregular_periods"),
+    ("excess facial or body hair growth", "irregular_periods"),
+    ("irregular periods", "irregular_periods"),
+    ("missed periods", "irregular_periods"),
+    ("excess facial hair", "irregular_periods"),
+    ("hirsutism", "irregular_periods"),
+    ("pcos", "irregular_periods"),
+    ("pcod", "irregular_periods"),
+
+    # Dysmenorrhea
+    ("cramping throbbing pain in lower abdomen during menstruation", "menstrual_cramps"),
+    ("painful periods", "menstrual_cramps"),
+    ("menstrual cramps", "menstrual_cramps"),
+    ("period pain", "menstrual_cramps"),
+    ("dysmenorrhea", "menstrual_cramps"),
+
+    # Vulvovaginal Candidiasis
+    ("thick white curdy cottage-cheese vaginal discharge", "vaginal_yeast_discharge"),
+    ("intense vulvar and vaginal itching", "vaginal_yeast_discharge"),
+    ("thick white vaginal discharge", "vaginal_yeast_discharge"),
+    ("vaginal yeast infection", "vaginal_yeast_discharge"),
+    ("safed pani", "vaginal_yeast_discharge"),
+
+    # Pityriasis Versicolor
+    ("multiple pale, tan, or pinkish-brown patches on chest", "tinea_versicolor_patches"),
+    ("fine powdery scaling when patches are gently scratched", "tinea_versicolor_patches"),
+    ("fine branny scale", "tinea_versicolor_patches"),
+    ("tinea versicolor", "tinea_versicolor_patches"),
+    ("pityriasis versicolor", "tinea_versicolor_patches"),
+    ("sehua", "tinea_versicolor_patches"),
+
+    # Intestinal Worms
+    ("intense itching around the anus especially at night", "intestinal_worms"),
+    ("visible small white thread-like worms in stool", "intestinal_worms"),
+    ("perianal itching", "intestinal_worms"),
+    ("worms in stool", "intestinal_worms"),
+    ("intestinal worms", "intestinal_worms"),
+    ("pet ke keede", "intestinal_worms"),
+
+    # Heat Stroke
+    ("high body temperature after sun or extreme heat exposure", "heat_stroke_symptoms"),
+    ("core hyperthermia with neurological dysfunction", "heat_stroke_symptoms"),
+    ("heat stroke", "heat_stroke_symptoms"),
+    ("sunstroke", "heat_stroke_symptoms"),
+    ("loo lagna", "heat_stroke_symptoms"),
+    ("heat exhaustion", "heat_stroke_symptoms"),
+
+    # Cataract
+    ("gradual painless cloudy, foggy, or blurred vision", "cloudy_vision"),
+    ("halos around lights especially while driving at night", "cloudy_vision"),
+    ("cloudy vision", "cloudy_vision"),
+    ("halos around lights", "cloudy_vision"),
+    ("motiyabind", "cloudy_vision"),
+    ("cataract", "cloudy_vision"),
 ]
 
 # Negation prefix trigger words and regexes

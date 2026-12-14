@@ -2,18 +2,18 @@
   "DIS-001": {
     "characteristic_ids": [
       "retro_orbital_pain",
-      "high_fever",
+      "petechial_rash",
       "joint_pain",
-      "petechial_rash"
+      "high_fever"
     ],
     "common_ids": [
-      "retro_orbital_pain",
       "nausea",
+      "headache",
+      "severe_body_ache",
       "high_fever",
       "fatigue",
-      "headache",
-      "joint_pain",
-      "severe_body_ache"
+      "retro_orbital_pain",
+      "joint_pain"
     ],
     "less_common_ids": [
       "loss_of_appetite",
@@ -22,13 +22,13 @@
     "combination_sets": [
       [
         "retro_orbital_pain",
-        "high_fever",
-        "severe_body_ache"
+        "severe_body_ache",
+        "high_fever"
       ],
       [
-        "high_fever",
+        "petechial_rash",
         "joint_pain",
-        "petechial_rash"
+        "high_fever"
       ]
     ]
   },
@@ -38,12 +38,12 @@
       "sweating"
     ],
     "common_ids": [
-      "nausea",
-      "chills",
-      "fatigue",
-      "headache",
       "sweating",
-      "severe_body_ache"
+      "nausea",
+      "headache",
+      "severe_body_ache",
+      "chills",
+      "fatigue"
     ],
     "less_common_ids": [
       "vomiting",
@@ -52,13 +52,13 @@
     ],
     "combination_sets": [
       [
-        "chills",
-        "sweating"
+        "sweating",
+        "chills"
       ],
       [
-        "fatigue",
         "fever",
-        "headache"
+        "headache",
+        "fatigue"
       ]
     ]
   },
@@ -69,19 +69,20 @@
     ],
     "common_ids": [
       "fever",
-      "fatigue",
-      "back_pain",
       "joint_swelling",
-      "joint_pain"
+      "fatigue",
+      "joint_pain",
+      "back_pain"
     ],
     "less_common_ids": [
+      "headache",
       "nausea",
-      "headache"
+      "conjunctivitis_discharge"
     ],
     "combination_sets": [
       [
-        "fever",
         "joint_pain",
+        "fever",
         "joint_swelling"
       ]
     ]
@@ -91,25 +92,25 @@
       "fever"
     ],
     "common_ids": [
-      "diarrhea",
-      "high_fever",
-      "loss_of_appetite",
       "dry_cough",
-      "fatigue",
       "headache",
       "abdominal_pain",
-      "constipation"
+      "high_fever",
+      "loss_of_appetite",
+      "fatigue",
+      "constipation",
+      "diarrhea"
     ],
     "less_common_ids": [],
     "combination_sets": [
       [
+        "headache",
         "abdominal_pain",
-        "high_fever",
-        "headache"
+        "high_fever"
       ],
       [
-        "fever",
-        "loss_of_appetite"
+        "loss_of_appetite",
+        "fever"
       ]
     ]
   },
@@ -119,16 +120,16 @@
       "night_sweats"
     ],
     "common_ids": [
-      "fatigue",
-      "weight_loss",
       "cough",
       "low_grade_fever",
+      "weight_loss",
       "chest_pain",
+      "fatigue",
       "night_sweats"
     ],
     "less_common_ids": [
-      "dyspnea",
-      "loss_of_appetite"
+      "loss_of_appetite",
+      "dyspnea"
     ],
     "combination_sets": [
       [
@@ -145,21 +146,21 @@
     "characteristic_ids": [],
     "common_ids": [
       "vomiting",
+      "headache",
       "chills",
-      "high_fever",
-      "headache"
+      "high_fever"
     ],
     "less_common_ids": [
-      "jaundice",
       "oliguria",
       "dark_urine",
+      "jaundice",
       "petechial_rash"
     ],
     "combination_sets": [
       [
-        "jaundice",
         "fever",
-        "dark_urine"
+        "dark_urine",
+        "jaundice"
       ]
     ]
   },
@@ -174,12 +175,12 @@
   "DIS-008": {
     "characteristic_ids": [],
     "common_ids": [
-      "fatigue",
-      "fever"
+      "fever",
+      "fatigue"
     ],
     "less_common_ids": [
-      "dry_cough",
-      "petechial_rash"
+      "petechial_rash",
+      "dry_cough"
     ],
     "combination_sets": []
   },
@@ -188,8 +189,8 @@
     "common_ids": [
       "vomiting",
       "neck_pain",
-      "high_fever",
-      "headache"
+      "headache",
+      "high_fever"
     ],
     "less_common_ids": [],
     "combination_sets": [
@@ -203,26 +204,26 @@
     "characteristic_ids": [],
     "common_ids": [
       "cough",
-      "high_fever",
       "headache",
-      "severe_body_ache"
+      "severe_body_ache",
+      "high_fever"
     ],
     "less_common_ids": [
       "vomiting"
     ],
     "combination_sets": [
       [
-        "high_fever",
         "headache",
-        "severe_body_ache"
+        "severe_body_ache",
+        "high_fever"
       ]
     ]
   },
   "DIS-011": {
     "characteristic_ids": [],
     "common_ids": [
-      "pallor",
-      "fatigue"
+      "fatigue",
+      "pallor"
     ],
     "less_common_ids": [
       "runny_nose"
@@ -241,17 +242,17 @@
   "DIS-013": {
     "characteristic_ids": [],
     "common_ids": [
+      "rice_water_stools",
       "vomiting",
-      "polydipsia",
-      "rice_water_stools"
+      "polydipsia"
     ],
     "less_common_ids": [
       "hoarseness"
     ],
     "combination_sets": [
       [
-        "vomiting",
-        "rice_water_stools"
+        "rice_water_stools",
+        "vomiting"
       ]
     ]
   },
@@ -262,16 +263,16 @@
       "abdominal_cramps"
     ],
     "common_ids": [
-      "diarrhea",
-      "nausea",
-      "loss_of_appetite",
       "vomiting",
       "abdominal_cramps",
-      "low_grade_fever"
+      "nausea",
+      "low_grade_fever",
+      "loss_of_appetite",
+      "diarrhea"
     ],
     "less_common_ids": [
-      "bloating",
-      "headache"
+      "headache",
+      "bloating"
     ],
     "combination_sets": [
       [
@@ -280,8 +281,8 @@
         "nausea"
       ],
       [
-        "low_grade_fever",
         "loss_of_appetite",
+        "low_grade_fever",
         "abdominal_cramps"
       ]
     ]
@@ -289,48 +290,48 @@
   "DIS-015": {
     "characteristic_ids": [],
     "common_ids": [
-      "diarrhea",
-      "nausea",
-      "fever",
       "vomiting",
-      "fatigue",
+      "nausea",
       "headache",
-      "abdominal_pain"
+      "abdominal_pain",
+      "fever",
+      "fatigue",
+      "diarrhea"
     ],
     "less_common_ids": [
+      "dizziness",
       "bloating",
-      "chills",
-      "dizziness"
+      "chills"
     ],
     "combination_sets": [
       [
         "vomiting",
-        "abdominal_pain",
-        "nausea"
+        "nausea",
+        "abdominal_pain"
       ],
       [
+        "fever",
         "diarrhea",
-        "fatigue",
-        "fever"
+        "fatigue"
       ]
     ]
   },
   "DIS-016": {
     "characteristic_ids": [],
     "common_ids": [
-      "fatigue",
+      "bloating",
       "abdominal_pain",
-      "bloating"
+      "fatigue"
     ],
     "less_common_ids": [
+      "right_upper_quadrant_pain",
       "low_grade_fever",
-      "nausea",
-      "right_upper_quadrant_pain"
+      "nausea"
     ],
     "combination_sets": [
       [
-        "fatigue",
-        "bloating"
+        "bloating",
+        "fatigue"
       ]
     ]
   },
@@ -339,10 +340,10 @@
       "high_fever"
     ],
     "common_ids": [
-      "nausea",
-      "high_fever",
       "vomiting",
       "abdominal_cramps",
+      "nausea",
+      "high_fever",
       "dysentery"
     ],
     "less_common_ids": [],
@@ -362,16 +363,16 @@
       "dysentery"
     ],
     "common_ids": [
-      "diarrhea",
-      "nausea",
-      "fatigue",
       "abdominal_cramps",
-      "bloating"
+      "nausea",
+      "bloating",
+      "fatigue",
+      "diarrhea"
     ],
     "less_common_ids": [
       "vomiting",
-      "wheals",
-      "low_grade_fever"
+      "low_grade_fever",
+      "wheals"
     ],
     "combination_sets": [
       [
@@ -386,34 +387,34 @@
   },
   "DIS-019": {
     "characteristic_ids": [
-      "jaundice",
-      "dark_urine"
+      "dark_urine",
+      "jaundice"
     ],
     "common_ids": [
-      "nausea",
-      "loss_of_appetite",
       "vomiting",
-      "fatigue",
-      "jaundice",
       "dark_urine",
-      "abdominal_pain"
+      "nausea",
+      "abdominal_pain",
+      "loss_of_appetite",
+      "fatigue",
+      "jaundice"
     ],
     "less_common_ids": [
+      "joint_pain",
       "low_grade_fever",
-      "diarrhea",
       "itching",
-      "joint_pain"
+      "diarrhea"
     ],
     "combination_sets": [
       [
-        "jaundice",
-        "dark_urine"
+        "dark_urine",
+        "jaundice"
       ],
       [
+        "loss_of_appetite",
         "vomiting",
         "nausea",
-        "abdominal_pain",
-        "loss_of_appetite"
+        "abdominal_pain"
       ]
     ]
   },
@@ -422,28 +423,28 @@
       "jaundice"
     ],
     "common_ids": [
-      "nausea",
       "right_upper_quadrant_pain",
-      "loss_of_appetite",
-      "pale_stools",
       "vomiting",
-      "jaundice",
-      "fatigue"
+      "nausea",
+      "pale_stools",
+      "loss_of_appetite",
+      "fatigue",
+      "jaundice"
     ],
     "less_common_ids": [
-      "low_grade_fever",
-      "itching"
+      "itching",
+      "low_grade_fever"
     ],
     "combination_sets": [
       [
-        "jaundice",
-        "pale_stools"
+        "pale_stools",
+        "jaundice"
       ],
       [
+        "loss_of_appetite",
         "vomiting",
-        "fatigue",
         "nausea",
-        "loss_of_appetite"
+        "fatigue"
       ]
     ]
   },
@@ -452,12 +453,12 @@
       "fever"
     ],
     "common_ids": [
-      "diarrhea",
-      "fever",
-      "loss_of_appetite",
-      "dry_cough",
       "headache",
-      "constipation"
+      "loss_of_appetite",
+      "fever",
+      "dry_cough",
+      "constipation",
+      "diarrhea"
     ],
     "less_common_ids": [],
     "combination_sets": [
@@ -466,9 +467,9 @@
         "headache"
       ],
       [
-        "diarrhea",
+        "loss_of_appetite",
         "constipation",
-        "loss_of_appetite"
+        "diarrhea"
       ]
     ]
   },
@@ -481,15 +482,15 @@
       "fatigue"
     ],
     "less_common_ids": [
-      "low_grade_fever",
+      "loss_of_appetite",
       "vomiting",
-      "loss_of_appetite"
+      "low_grade_fever"
     ],
     "combination_sets": [
       [
-        "fatigue",
         "nausea",
-        "bloating"
+        "bloating",
+        "fatigue"
       ]
     ]
   },
@@ -499,14 +500,14 @@
       "cough"
     ],
     "common_ids": [
-      "high_fever",
-      "chills",
-      "dry_cough",
-      "fatigue",
       "sore_throat",
+      "common_cold_coryza",
       "headache",
-      "runny_nose",
-      "severe_body_ache"
+      "severe_body_ache",
+      "high_fever",
+      "fatigue",
+      "chills",
+      "dry_cough"
     ],
     "less_common_ids": [
       "vomiting",
@@ -516,13 +517,13 @@
     "combination_sets": [
       [
         "dry_cough",
-        "high_fever",
-        "severe_body_ache"
+        "severe_body_ache",
+        "high_fever"
       ],
       [
         "fatigue",
-        "sore_throat",
-        "chills"
+        "chills",
+        "sore_throat"
       ]
     ]
   },
@@ -531,27 +532,28 @@
       "loss_of_smell"
     ],
     "common_ids": [
-      "fever",
       "dry_cough",
-      "fatigue",
-      "sore_throat",
       "dyspnea",
+      "sore_throat",
+      "loss_of_smell",
       "headache",
-      "loss_of_smell"
+      "fever",
+      "fatigue"
     ],
     "less_common_ids": [
       "diarrhea",
+      "conjunctivitis_discharge",
       "chest_pain"
     ],
     "combination_sets": [
       [
-        "loss_of_smell",
         "fever",
+        "loss_of_smell",
         "dry_cough"
       ],
       [
-        "fatigue",
-        "dyspnea"
+        "dyspnea",
+        "fatigue"
       ]
     ]
   },
@@ -561,11 +563,11 @@
       "chest_pain"
     ],
     "common_ids": [
-      "chills",
-      "high_fever",
-      "fatigue",
-      "dyspnea",
       "productive_cough",
+      "dyspnea",
+      "high_fever",
+      "chills",
+      "fatigue",
       "pleuritic_chest_pain"
     ],
     "less_common_ids": [
@@ -575,14 +577,14 @@
     ],
     "combination_sets": [
       [
-        "chills",
         "productive_cough",
         "dyspnea",
+        "chills",
         "high_fever"
       ],
       [
-        "fatigue",
-        "pleuritic_chest_pain"
+        "pleuritic_chest_pain",
+        "fatigue"
       ]
     ]
   },
@@ -591,21 +593,21 @@
       "cough"
     ],
     "common_ids": [
-      "low_grade_fever",
       "wheezing",
-      "fatigue",
-      "cough"
+      "low_grade_fever",
+      "cough",
+      "fatigue"
     ],
     "less_common_ids": [
       "runny_nose",
-      "sore_throat",
-      "dyspnea"
+      "dyspnea",
+      "sore_throat"
     ],
     "combination_sets": [
       [
+        "wheezing",
         "low_grade_fever",
-        "fatigue",
-        "wheezing"
+        "fatigue"
       ]
     ]
   },
@@ -614,17 +616,17 @@
       "dyspnea"
     ],
     "common_ids": [
-      "wheezing",
       "dyspnea",
       "cough",
-      "chest_pain"
+      "chest_pain",
+      "wheezing"
     ],
     "less_common_ids": [],
     "combination_sets": [
       [
-        "wheezing",
         "dyspnea",
-        "cough"
+        "cough",
+        "wheezing"
       ]
     ]
   },
@@ -633,20 +635,20 @@
       "dyspnea"
     ],
     "common_ids": [
-      "cough",
       "dyspnea",
-      "wheezing",
-      "chest_pain"
+      "cough",
+      "chest_pain",
+      "wheezing"
     ],
     "less_common_ids": [
-      "cough",
-      "anxiety"
+      "anxiety",
+      "cough"
     ],
     "combination_sets": [
       [
         "dyspnea",
-        "wheezing",
-        "chest_pain"
+        "chest_pain",
+        "wheezing"
       ],
       [
         "anxiety",
@@ -657,17 +659,17 @@
   "DIS-029": {
     "characteristic_ids": [],
     "common_ids": [
-      "runny_nose",
-      "itching"
+      "itching",
+      "runny_nose"
     ],
     "less_common_ids": [
-      "fatigue",
-      "dry_cough"
+      "dry_cough",
+      "fatigue"
     ],
     "combination_sets": [
       [
-        "runny_nose",
-        "itching"
+        "itching",
+        "runny_nose"
       ]
     ]
   },
@@ -680,8 +682,8 @@
     ],
     "less_common_ids": [
       "low_grade_fever",
-      "fatigue",
-      "cough"
+      "cough",
+      "fatigue"
     ],
     "combination_sets": []
   },
@@ -689,10 +691,11 @@
     "characteristic_ids": [],
     "common_ids": [
       "fever",
-      "sore_throat",
-      "headache"
+      "headache",
+      "sore_throat"
     ],
     "less_common_ids": [
+      "ear_pain",
       "abdominal_pain"
     ],
     "combination_sets": [
@@ -718,10 +721,10 @@
   "DIS-033": {
     "characteristic_ids": [],
     "common_ids": [
-      "fatigue",
       "dyspnea",
-      "wheezing",
       "cough",
+      "wheezing",
+      "fatigue",
       "hemoptysis"
     ],
     "less_common_ids": [
@@ -739,15 +742,15 @@
   "DIS-034": {
     "characteristic_ids": [],
     "common_ids": [
-      "fever",
-      "dry_cough",
       "dyspnea",
       "cough",
-      "chest_pain"
+      "fever",
+      "chest_pain",
+      "dry_cough"
     ],
     "less_common_ids": [
-      "fatigue",
-      "chills"
+      "chills",
+      "fatigue"
     ],
     "combination_sets": [
       [
@@ -764,31 +767,31 @@
   "DIS-035": {
     "characteristic_ids": [
       "dark_urine",
-      "fatigue",
-      "jaundice"
+      "jaundice",
+      "fatigue"
     ],
     "common_ids": [
       "nausea",
-      "loss_of_appetite",
-      "jaundice",
-      "fatigue",
       "dark_urine",
-      "joint_pain"
+      "loss_of_appetite",
+      "fatigue",
+      "joint_pain",
+      "jaundice"
     ],
     "less_common_ids": [
+      "itching",
       "low_grade_fever",
-      "pale_stools",
-      "itching"
+      "pale_stools"
     ],
     "combination_sets": [
       [
+        "loss_of_appetite",
         "jaundice",
-        "fatigue",
-        "loss_of_appetite"
+        "fatigue"
       ],
       [
-        "dark_urine",
-        "joint_pain"
+        "joint_pain",
+        "dark_urine"
       ]
     ]
   },
@@ -797,24 +800,24 @@
       "fatigue"
     ],
     "common_ids": [
-      "depression",
-      "fatigue",
       "loss_of_appetite",
-      "joint_pain"
+      "joint_pain",
+      "depression",
+      "fatigue"
     ],
     "less_common_ids": [
       "itching",
-      "jaundice",
-      "dark_urine"
+      "dark_urine",
+      "jaundice"
     ],
     "combination_sets": [
       [
-        "fatigue",
-        "loss_of_appetite"
+        "loss_of_appetite",
+        "fatigue"
       ],
       [
-        "depression",
-        "joint_pain"
+        "joint_pain",
+        "depression"
       ]
     ]
   },
@@ -823,10 +826,10 @@
       "jaundice"
     ],
     "common_ids": [
+      "loss_of_appetite",
       "itching",
-      "fatigue",
       "jaundice",
-      "loss_of_appetite"
+      "fatigue"
     ],
     "less_common_ids": [
       "vomiting",
@@ -835,8 +838,8 @@
     ],
     "combination_sets": [
       [
-        "fatigue",
-        "loss_of_appetite"
+        "loss_of_appetite",
+        "fatigue"
       ]
     ]
   },
@@ -845,18 +848,18 @@
       "jaundice"
     ],
     "common_ids": [
+      "ascites",
       "nausea",
       "loss_of_appetite",
       "fatigue",
-      "jaundice",
-      "ascites"
+      "jaundice"
     ],
     "less_common_ids": [],
     "combination_sets": [
       [
-        "jaundice",
+        "loss_of_appetite",
         "nausea",
-        "loss_of_appetite"
+        "jaundice"
       ],
       [
         "ascites",
@@ -879,12 +882,12 @@
       "ascites"
     ],
     "common_ids": [
+      "ascites",
       "loss_of_appetite",
-      "fatigue",
-      "jaundice",
       "itching",
+      "fatigue",
       "pedal_edema",
-      "ascites"
+      "jaundice"
     ],
     "less_common_ids": [
       "vomiting",
@@ -893,12 +896,12 @@
     "combination_sets": [
       [
         "ascites",
-        "jaundice",
-        "pedal_edema"
+        "pedal_edema",
+        "jaundice"
       ],
       [
-        "tremors",
-        "loss_of_appetite"
+        "loss_of_appetite",
+        "tremors"
       ]
     ]
   },
@@ -906,8 +909,8 @@
     "characteristic_ids": [],
     "common_ids": [
       "vomiting",
-      "abdominal_pain",
       "nausea",
+      "abdominal_pain",
       "bloating"
     ],
     "less_common_ids": [
@@ -925,20 +928,20 @@
   "DIS-042": {
     "characteristic_ids": [],
     "common_ids": [
-      "vomiting",
-      "nausea",
       "fever",
-      "chills"
+      "nausea",
+      "chills",
+      "vomiting"
     ],
     "less_common_ids": [
       "jaundice"
     ],
     "combination_sets": [
       [
-        "vomiting",
-        "nausea",
         "fever",
-        "chills"
+        "nausea",
+        "chills",
+        "vomiting"
       ]
     ]
   },
@@ -948,27 +951,27 @@
     ],
     "common_ids": [
       "vomiting",
-      "epigastric_pain",
-      "nausea"
+      "nausea",
+      "epigastric_pain"
     ],
     "less_common_ids": [
-      "jaundice",
-      "fever"
+      "fever",
+      "jaundice"
     ],
     "combination_sets": [
       [
         "vomiting",
-        "epigastric_pain",
-        "nausea"
+        "nausea",
+        "epigastric_pain"
       ]
     ]
   },
   "DIS-044": {
     "characteristic_ids": [],
     "common_ids": [
-      "epigastric_pain",
+      "loss_of_appetite",
       "bloating",
-      "loss_of_appetite"
+      "epigastric_pain"
     ],
     "less_common_ids": [
       "nausea",
@@ -979,9 +982,9 @@
   "DIS-045": {
     "characteristic_ids": [],
     "common_ids": [
-      "dry_cough",
       "acid_reflux",
-      "chest_pain"
+      "chest_pain",
+      "dry_cough"
     ],
     "less_common_ids": [
       "wheezing"
@@ -996,9 +999,9 @@
   "DIS-046": {
     "characteristic_ids": [],
     "common_ids": [
-      "epigastric_pain",
+      "nausea",
       "bloating",
-      "nausea"
+      "epigastric_pain"
     ],
     "less_common_ids": [
       "vomiting",
@@ -1006,18 +1009,18 @@
     ],
     "combination_sets": [
       [
-        "bloating",
-        "nausea"
+        "nausea",
+        "bloating"
       ]
     ]
   },
   "DIS-047": {
     "characteristic_ids": [],
     "common_ids": [
-      "abdominal_pain",
-      "nausea",
+      "loss_of_appetite",
       "bloating",
-      "loss_of_appetite"
+      "nausea",
+      "abdominal_pain"
     ],
     "less_common_ids": [
       "vomiting",
@@ -1025,9 +1028,9 @@
     ],
     "combination_sets": [
       [
-        "abdominal_pain",
+        "bloating",
         "nausea",
-        "bloating"
+        "abdominal_pain"
       ]
     ]
   },
@@ -1036,43 +1039,43 @@
       "abdominal_pain"
     ],
     "common_ids": [
+      "constipation",
       "dysentery",
-      "diarrhea",
       "bloating",
-      "constipation"
+      "diarrhea"
     ],
     "less_common_ids": [
-      "fatigue",
+      "nausea",
       "bloating",
-      "nausea"
+      "fatigue"
     ],
     "combination_sets": [
       [
-        "diarrhea",
+        "constipation",
         "bloating",
-        "constipation"
+        "diarrhea"
       ]
     ]
   },
   "DIS-049": {
     "characteristic_ids": [],
     "common_ids": [
-      "nausea",
-      "loss_of_appetite",
       "vomiting",
       "cough",
-      "low_grade_fever"
+      "nausea",
+      "low_grade_fever",
+      "loss_of_appetite"
     ],
     "less_common_ids": [
-      "diarrhea",
-      "constipation"
+      "constipation",
+      "diarrhea"
     ],
     "combination_sets": [
       [
         "vomiting",
         "nausea",
-        "low_grade_fever",
-        "cough"
+        "cough",
+        "low_grade_fever"
       ]
     ]
   },
@@ -1084,19 +1087,20 @@
       "fatigue"
     ],
     "less_common_ids": [
+      "joint_pain",
       "diarrhea",
-      "joint_pain"
+      "mouth_ulcers"
     ],
     "combination_sets": []
   },
   "DIS-051": {
     "characteristic_ids": [],
     "common_ids": [
-      "diarrhea",
-      "fever",
+      "abdominal_pain",
       "loss_of_appetite",
+      "fever",
       "fatigue",
-      "abdominal_pain"
+      "diarrhea"
     ],
     "less_common_ids": [],
     "combination_sets": [
@@ -1112,27 +1116,29 @@
     ],
     "common_ids": [
       "diarrhea",
-      "bloating",
       "abdominal_pain",
+      "bloating",
       "fatigue"
     ],
-    "less_common_ids": [],
+    "less_common_ids": [
+      "mouth_ulcers"
+    ],
     "combination_sets": [
       [
         "diarrhea",
         "bloating"
       ],
       [
-        "fatigue",
-        "abdominal_pain"
+        "abdominal_pain",
+        "fatigue"
       ]
     ]
   },
   "DIS-053": {
     "characteristic_ids": [],
     "common_ids": [
-      "rectal_bleeding",
-      "itching"
+      "itching",
+      "rectal_bleeding"
     ],
     "less_common_ids": [],
     "combination_sets": []
@@ -1151,16 +1157,16 @@
   },
   "DIS-055": {
     "characteristic_ids": [
-      "chills",
-      "burning_micturition"
+      "burning_micturition",
+      "chills"
     ],
     "common_ids": [
       "burning_micturition"
     ],
     "less_common_ids": [
       "low_grade_fever",
-      "fatigue",
-      "hematuria"
+      "hematuria",
+      "fatigue"
     ],
     "combination_sets": []
   },
@@ -1169,11 +1175,11 @@
       "flank_pain"
     ],
     "common_ids": [
-      "nausea",
-      "hematuria",
       "vomiting",
-      "flank_pain",
-      "burning_micturition"
+      "burning_micturition",
+      "hematuria",
+      "nausea",
+      "flank_pain"
     ],
     "less_common_ids": [
       "fever",
@@ -1181,13 +1187,13 @@
     ],
     "combination_sets": [
       [
-        "hematuria",
-        "flank_pain"
+        "flank_pain",
+        "hematuria"
       ],
       [
         "vomiting",
-        "nausea",
-        "burning_micturition"
+        "burning_micturition",
+        "nausea"
       ]
     ]
   },
@@ -1197,13 +1203,13 @@
       "chills"
     ],
     "common_ids": [
+      "vomiting",
+      "burning_micturition",
       "nausea",
       "high_fever",
       "chills",
-      "vomiting",
       "fatigue",
-      "flank_pain",
-      "burning_micturition"
+      "flank_pain"
     ],
     "less_common_ids": [
       "diarrhea",
@@ -1211,9 +1217,9 @@
     ],
     "combination_sets": [
       [
-        "high_fever",
+        "flank_pain",
         "chills",
-        "flank_pain"
+        "high_fever"
       ],
       [
         "vomiting",
@@ -1227,22 +1233,22 @@
       "pedal_edema"
     ],
     "common_ids": [
+      "vomiting",
       "nausea",
       "loss_of_appetite",
-      "vomiting",
       "fatigue",
       "oliguria",
       "pedal_edema"
     ],
     "less_common_ids": [
-      "dyspnea",
-      "itching"
+      "itching",
+      "dyspnea"
     ],
     "combination_sets": [
       [
-        "fatigue",
         "oliguria",
-        "pedal_edema"
+        "pedal_edema",
+        "fatigue"
       ]
     ]
   },
@@ -1261,16 +1267,16 @@
       "sore_throat"
     ],
     "common_ids": [
-      "fatigue",
       "oliguria",
+      "headache",
       "hematuria",
-      "headache"
+      "fatigue"
     ],
     "less_common_ids": [
       "fever",
       "nausea",
-      "dyspnea",
-      "flank_pain"
+      "flank_pain",
+      "dyspnea"
     ],
     "combination_sets": [
       [
@@ -1278,8 +1284,8 @@
         "hematuria"
       ],
       [
-        "fatigue",
-        "headache"
+        "headache",
+        "fatigue"
       ]
     ]
   },
@@ -1297,9 +1303,9 @@
     ],
     "common_ids": [
       "palpitations",
+      "dizziness",
       "dyspnea",
-      "headache",
-      "dizziness"
+      "headache"
     ],
     "less_common_ids": [
       "chest_pain"
@@ -1307,28 +1313,28 @@
     "combination_sets": [
       [
         "palpitations",
-        "headache",
-        "dizziness"
+        "dizziness",
+        "headache"
       ]
     ]
   },
   "DIS-063": {
     "characteristic_ids": [],
     "common_ids": [
-      "fatigue",
-      "radiating_arm_pain",
       "dyspnea",
-      "chest_pain"
+      "fatigue",
+      "chest_pain",
+      "radiating_arm_pain"
     ],
     "less_common_ids": [
-      "sweating",
       "palpitations",
-      "dizziness"
+      "dizziness",
+      "sweating"
     ],
     "combination_sets": [
       [
-        "radiating_arm_pain",
-        "chest_pain"
+        "chest_pain",
+        "radiating_arm_pain"
       ]
     ]
   },
@@ -1337,43 +1343,43 @@
       "chest_pain"
     ],
     "common_ids": [
-      "nausea",
       "vomiting",
-      "radiating_arm_pain",
       "dyspnea",
-      "chest_pain",
       "sweating",
-      "dizziness"
+      "nausea",
+      "dizziness",
+      "chest_pain",
+      "radiating_arm_pain"
     ],
     "less_common_ids": [
-      "fatigue",
+      "palpitations",
       "dyspnea",
-      "palpitations"
+      "fatigue"
     ],
     "combination_sets": [
       [
-        "radiating_arm_pain",
         "sweating",
-        "chest_pain"
+        "chest_pain",
+        "radiating_arm_pain"
       ]
     ]
   },
   "DIS-065": {
     "characteristic_ids": [
-      "dyspnea",
-      "orthopnea"
+      "orthopnea",
+      "dyspnea"
     ],
     "common_ids": [
+      "dyspnea",
       "orthopnea",
       "fatigue",
-      "dyspnea",
       "pedal_edema",
       "weight_gain"
     ],
     "less_common_ids": [
+      "loss_of_appetite",
       "ascites",
       "nausea",
-      "loss_of_appetite",
       "cough"
     ],
     "combination_sets": [
@@ -1382,8 +1388,8 @@
         "orthopnea"
       ],
       [
-        "fatigue",
-        "pedal_edema"
+        "pedal_edema",
+        "fatigue"
       ]
     ]
   },
@@ -1392,15 +1398,15 @@
       "palpitations"
     ],
     "common_ids": [
-      "fatigue",
-      "dyspnea",
-      "chest_pain",
       "palpitations",
-      "dizziness"
+      "dyspnea",
+      "dizziness",
+      "chest_pain",
+      "fatigue"
     ],
     "less_common_ids": [
-      "fatigue",
-      "anxiety"
+      "anxiety",
+      "fatigue"
     ],
     "combination_sets": [
       [
@@ -1408,9 +1414,9 @@
         "dizziness"
       ],
       [
-        "fatigue",
         "dyspnea",
-        "chest_pain"
+        "chest_pain",
+        "fatigue"
       ]
     ]
   },
@@ -1419,36 +1425,36 @@
       "claudication"
     ],
     "common_ids": [
-      "fatigue",
-      "claudication"
+      "claudication",
+      "fatigue"
     ],
     "less_common_ids": [],
     "combination_sets": []
   },
   "DIS-068": {
     "characteristic_ids": [
-      "polydipsia",
       "polyphagia",
+      "polydipsia",
       "polyuria"
     ],
     "common_ids": [
-      "polydipsia",
+      "polyphagia",
       "weight_loss",
       "fatigue",
-      "polyuria",
-      "polyphagia",
-      "frequent_urination"
+      "frequent_urination",
+      "polydipsia",
+      "polyuria"
     ],
     "less_common_ids": [
-      "paresthesia",
-      "itching"
+      "itching",
+      "paresthesia"
     ],
     "combination_sets": [
       [
-        "polydipsia",
-        "fatigue",
         "frequent_urination",
-        "polyuria"
+        "polydipsia",
+        "polyuria",
+        "fatigue"
       ],
       [
         "polyphagia",
@@ -1461,29 +1467,29 @@
       "vomiting"
     ],
     "common_ids": [
-      "polydipsia",
       "weight_loss",
-      "fatigue",
-      "polyuria",
       "polyphagia",
-      "frequent_urination"
+      "fatigue",
+      "frequent_urination",
+      "polydipsia",
+      "polyuria"
     ],
     "less_common_ids": [
       "vomiting",
-      "abdominal_pain",
-      "nausea"
+      "nausea",
+      "abdominal_pain"
     ],
     "combination_sets": [
       [
-        "polydipsia",
-        "weight_loss",
         "frequent_urination",
+        "weight_loss",
+        "polydipsia",
         "polyuria"
       ],
       [
         "vomiting",
-        "fatigue",
-        "nausea"
+        "nausea",
+        "fatigue"
       ]
     ]
   },
@@ -1493,80 +1499,80 @@
       "cold_intolerance"
     ],
     "common_ids": [
-      "weight_gain",
-      "fatigue",
+      "cold_intolerance",
       "constipation",
-      "cold_intolerance"
+      "weight_gain",
+      "fatigue"
     ],
     "less_common_ids": [
       "depression",
-      "fatigue",
       "goiter",
-      "hoarseness"
+      "hoarseness",
+      "fatigue"
     ],
     "combination_sets": [
       [
+        "cold_intolerance",
         "weight_gain",
-        "fatigue",
-        "cold_intolerance"
+        "fatigue"
       ]
     ]
   },
   "DIS-071": {
     "characteristic_ids": [
-      "heat_intolerance",
-      "tremors"
+      "tremors",
+      "heat_intolerance"
     ],
     "common_ids": [
-      "diarrhea",
-      "heat_intolerance",
-      "weight_loss",
-      "insomnia",
       "palpitations",
       "sweating",
-      "anxiety"
+      "weight_loss",
+      "anxiety",
+      "insomnia",
+      "diarrhea",
+      "heat_intolerance"
     ],
     "less_common_ids": [
+      "goiter",
       "exophthalmos",
-      "fatigue",
-      "goiter"
+      "fatigue"
     ],
     "combination_sets": [
       [
-        "heat_intolerance",
+        "sweating",
         "weight_loss",
         "palpitations",
-        "sweating"
+        "heat_intolerance"
       ],
       [
-        "anxiety",
-        "insomnia"
+        "insomnia",
+        "anxiety"
       ]
     ]
   },
   "DIS-072": {
     "characteristic_ids": [
-      "pallor",
+      "dyspnea",
       "fatigue",
-      "dyspnea"
+      "pallor"
     ],
     "common_ids": [
-      "fatigue",
+      "koilonychia",
       "dyspnea",
       "headache",
-      "pallor",
-      "koilonychia",
-      "dizziness"
+      "dizziness",
+      "fatigue",
+      "pallor"
     ],
     "less_common_ids": [
-      "pica",
-      "palpitations"
+      "palpitations",
+      "pica"
     ],
     "combination_sets": [
       [
         "pallor",
-        "fatigue",
-        "dyspnea"
+        "dyspnea",
+        "fatigue"
       ],
       [
         "koilonychia",
@@ -1577,14 +1583,14 @@
   "DIS-073": {
     "characteristic_ids": [],
     "common_ids": [
-      "fatigue",
-      "bone_pain"
+      "bone_pain",
+      "fatigue"
     ],
     "less_common_ids": [],
     "combination_sets": [
       [
-        "fatigue",
-        "bone_pain"
+        "bone_pain",
+        "fatigue"
       ]
     ]
   },
@@ -1594,8 +1600,8 @@
     ],
     "common_ids": [
       "paresthesia",
-      "fatigue",
-      "jaundice"
+      "jaundice",
+      "fatigue"
     ],
     "less_common_ids": [
       "depression",
@@ -1609,9 +1615,9 @@
       "podagra"
     ],
     "less_common_ids": [
+      "itching",
       "fever",
-      "chills",
-      "itching"
+      "chills"
     ],
     "combination_sets": []
   },
@@ -1626,53 +1632,53 @@
   "DIS-077": {
     "characteristic_ids": [],
     "common_ids": [
-      "fatigue",
+      "sweating",
       "dyspnea",
-      "sweating"
+      "fatigue"
     ],
     "less_common_ids": [
       "joint_pain"
     ],
     "combination_sets": [
       [
-        "dyspnea",
-        "sweating"
+        "sweating",
+        "dyspnea"
       ]
     ]
   },
   "DIS-078": {
     "characteristic_ids": [
-      "photophobia",
+      "phonophobia",
       "nausea",
       "visual_aura",
       "unilateral_headache",
-      "phonophobia"
+      "photophobia"
     ],
     "common_ids": [
-      "nausea",
-      "photophobia",
       "vomiting",
+      "phonophobia",
+      "nausea",
       "unilateral_headache",
-      "phonophobia"
+      "photophobia"
     ],
     "less_common_ids": [
-      "neck_pain",
       "visual_aura",
-      "fatigue",
       "unilateral_headache",
-      "dizziness"
+      "dizziness",
+      "neck_pain",
+      "fatigue"
     ],
     "combination_sets": [
       [
-        "unilateral_headache",
         "phonophobia",
-        "photophobia"
+        "photophobia",
+        "unilateral_headache"
       ],
       [
-        "unilateral_headache",
-        "visual_aura",
+        "vomiting",
         "nausea",
-        "vomiting"
+        "visual_aura",
+        "unilateral_headache"
       ]
     ]
   },
@@ -1684,8 +1690,8 @@
     "less_common_ids": [
       "phonophobia",
       "photophobia",
-      "fatigue",
-      "insomnia"
+      "insomnia",
+      "fatigue"
     ],
     "combination_sets": []
   },
@@ -1705,8 +1711,8 @@
       "vertigo"
     ],
     "common_ids": [
-      "nausea",
       "dizziness",
+      "nausea",
       "vertigo"
     ],
     "less_common_ids": [
@@ -1715,8 +1721,8 @@
     ],
     "combination_sets": [
       [
-        "nausea",
         "dizziness",
+        "nausea",
         "vertigo"
       ]
     ]
@@ -1747,18 +1753,18 @@
   },
   "DIS-084": {
     "characteristic_ids": [
-      "fatigue",
       "anxiety",
-      "insomnia"
+      "insomnia",
+      "fatigue"
     ],
     "common_ids": [
       "anxiety"
     ],
     "less_common_ids": [
-      "nausea",
-      "dizziness",
       "palpitations",
-      "sweating"
+      "nausea",
+      "sweating",
+      "dizziness"
     ],
     "combination_sets": []
   },
@@ -1768,16 +1774,16 @@
       "fatigue"
     ],
     "common_ids": [
-      "weight_gain",
-      "fatigue",
       "depression",
-      "insomnia"
+      "insomnia",
+      "weight_gain",
+      "fatigue"
     ],
     "less_common_ids": [],
     "combination_sets": [
       [
-        "fatigue",
-        "depression"
+        "depression",
+        "fatigue"
       ]
     ]
   },
@@ -1786,8 +1792,8 @@
       "insomnia"
     ],
     "common_ids": [
-      "fatigue",
-      "anxiety"
+      "anxiety",
+      "fatigue"
     ],
     "less_common_ids": [
       "anxiety"
@@ -1796,22 +1802,22 @@
   },
   "DIS-087": {
     "characteristic_ids": [
-      "morning_stiffness",
       "joint_pain",
-      "crepitus"
+      "crepitus",
+      "morning_stiffness"
     ],
     "common_ids": [
-      "joint_pain",
-      "crepitus"
+      "crepitus",
+      "joint_pain"
     ],
     "less_common_ids": [
-      "fatigue",
-      "joint_swelling"
+      "joint_swelling",
+      "fatigue"
     ],
     "combination_sets": [
       [
-        "joint_pain",
-        "crepitus"
+        "crepitus",
+        "joint_pain"
       ]
     ]
   },
@@ -1820,10 +1826,10 @@
       "morning_stiffness"
     ],
     "common_ids": [
-      "low_grade_fever",
-      "fatigue",
       "morning_stiffness",
-      "joint_pain"
+      "joint_pain",
+      "low_grade_fever",
+      "fatigue"
     ],
     "less_common_ids": [],
     "combination_sets": [
@@ -1840,18 +1846,18 @@
   "DIS-089": {
     "characteristic_ids": [],
     "common_ids": [
+      "crepitus",
       "neck_pain",
-      "headache",
-      "crepitus"
+      "headache"
     ],
     "less_common_ids": [
-      "fatigue",
-      "dizziness"
+      "dizziness",
+      "fatigue"
     ],
     "combination_sets": [
       [
-        "neck_pain",
-        "crepitus"
+        "crepitus",
+        "neck_pain"
       ]
     ]
   },
@@ -1868,15 +1874,15 @@
   "DIS-091": {
     "characteristic_ids": [],
     "common_ids": [
-      "fatigue",
-      "tender_points"
+      "tender_points",
+      "fatigue"
     ],
     "less_common_ids": [
-      "paresthesia",
       "abdominal_cramps",
-      "unilateral_headache",
       "bloating",
-      "anxiety"
+      "unilateral_headache",
+      "anxiety",
+      "paresthesia"
     ],
     "combination_sets": []
   },
@@ -1943,18 +1949,18 @@
   "DIS-098": {
     "characteristic_ids": [],
     "common_ids": [
-      "wheals",
-      "itching"
+      "itching",
+      "wheals"
     ],
     "less_common_ids": [
       "fever",
-      "wheals",
-      "joint_pain"
+      "joint_pain",
+      "wheals"
     ],
     "combination_sets": [
       [
-        "wheals",
-        "itching"
+        "itching",
+        "wheals"
       ]
     ]
   },
@@ -1971,17 +1977,300 @@
       "depigmented_patches"
     ],
     "common_ids": [
-      "depigmented_patches",
-      "itching"
+      "itching",
+      "depigmented_patches"
     ],
     "less_common_ids": [
       "depigmented_patches"
     ],
     "combination_sets": [
       [
-        "depigmented_patches",
-        "itching"
+        "itching",
+        "depigmented_patches"
       ]
     ]
+  },
+  "DIS-101": {
+    "characteristic_ids": [
+      "vesicular_blisters"
+    ],
+    "common_ids": [
+      "severe_body_ache",
+      "loss_of_appetite",
+      "fever",
+      "itching",
+      "vesicular_blisters"
+    ],
+    "less_common_ids": [
+      "headache",
+      "fatigue"
+    ],
+    "combination_sets": [
+      [
+        "itching",
+        "fever",
+        "vesicular_blisters"
+      ],
+      [
+        "vesicular_blisters",
+        "severe_body_ache"
+      ]
+    ]
+  },
+  "DIS-102": {
+    "characteristic_ids": [
+      "koplik_maculopapular_rash"
+    ],
+    "common_ids": [
+      "conjunctivitis_discharge",
+      "high_fever",
+      "photophobia",
+      "koplik_maculopapular_rash",
+      "dry_cough",
+      "runny_nose"
+    ],
+    "less_common_ids": [
+      "loss_of_appetite",
+      "diarrhea",
+      "fatigue"
+    ],
+    "combination_sets": [
+      [
+        "runny_nose",
+        "dry_cough",
+        "conjunctivitis_discharge",
+        "high_fever"
+      ],
+      [
+        "koplik_maculopapular_rash",
+        "high_fever"
+      ]
+    ]
+  },
+  "DIS-103": {
+    "characteristic_ids": [
+      "parotid_swelling"
+    ],
+    "common_ids": [
+      "parotid_swelling",
+      "headache",
+      "severe_body_ache",
+      "fever",
+      "fatigue"
+    ],
+    "less_common_ids": [
+      "ear_pain"
+    ],
+    "combination_sets": [
+      [
+        "fever",
+        "parotid_swelling"
+      ]
+    ]
+  },
+  "DIS-104": {
+    "characteristic_ids": [
+      "dermatomal_blisters"
+    ],
+    "common_ids": [
+      "itching",
+      "dermatomal_blisters"
+    ],
+    "less_common_ids": [
+      "fever",
+      "headache",
+      "fatigue"
+    ],
+    "combination_sets": []
+  },
+  "DIS-105": {
+    "characteristic_ids": [
+      "conjunctivitis_discharge"
+    ],
+    "common_ids": [
+      "conjunctivitis_discharge"
+    ],
+    "less_common_ids": [
+      "photophobia"
+    ],
+    "combination_sets": []
+  },
+  "DIS-106": {
+    "characteristic_ids": [
+      "fever",
+      "ear_pain"
+    ],
+    "common_ids": [
+      "fever",
+      "ear_pain"
+    ],
+    "less_common_ids": [
+      "loss_of_appetite",
+      "dizziness",
+      "runny_nose"
+    ],
+    "combination_sets": [
+      [
+        "fever",
+        "ear_pain"
+      ]
+    ]
+  },
+  "DIS-107": {
+    "characteristic_ids": [
+      "runny_nose"
+    ],
+    "common_ids": [
+      "headache",
+      "runny_nose",
+      "common_cold_coryza",
+      "low_grade_fever"
+    ],
+    "less_common_ids": [
+      "cough",
+      "fatigue"
+    ],
+    "combination_sets": [
+      [
+        "runny_nose",
+        "common_cold_coryza"
+      ]
+    ]
+  },
+  "DIS-108": {
+    "characteristic_ids": [],
+    "common_ids": [
+      "mouth_ulcers"
+    ],
+    "less_common_ids": [],
+    "combination_sets": []
+  },
+  "DIS-109": {
+    "characteristic_ids": [
+      "irregular_periods",
+      "comedones"
+    ],
+    "common_ids": [
+      "irregular_periods",
+      "weight_gain",
+      "comedones"
+    ],
+    "less_common_ids": [
+      "fatigue"
+    ],
+    "combination_sets": [
+      [
+        "irregular_periods",
+        "weight_gain"
+      ],
+      [
+        "irregular_periods",
+        "comedones"
+      ]
+    ]
+  },
+  "DIS-110": {
+    "characteristic_ids": [],
+    "common_ids": [
+      "nausea",
+      "headache",
+      "fatigue",
+      "menstrual_cramps"
+    ],
+    "less_common_ids": [
+      "dizziness",
+      "bloating"
+    ],
+    "combination_sets": [
+      [
+        "nausea",
+        "menstrual_cramps"
+      ]
+    ]
+  },
+  "DIS-111": {
+    "characteristic_ids": [
+      "itching"
+    ],
+    "common_ids": [
+      "burning_micturition",
+      "vaginal_yeast_discharge"
+    ],
+    "less_common_ids": [],
+    "combination_sets": []
+  },
+  "DIS-112": {
+    "characteristic_ids": [
+      "tinea_versicolor_patches"
+    ],
+    "common_ids": [
+      "itching",
+      "sweating",
+      "tinea_versicolor_patches"
+    ],
+    "less_common_ids": [],
+    "combination_sets": []
+  },
+  "DIS-113": {
+    "characteristic_ids": [
+      "itching",
+      "intestinal_worms"
+    ],
+    "common_ids": [
+      "nausea",
+      "bloating",
+      "abdominal_pain",
+      "fatigue",
+      "intestinal_worms",
+      "weight_gain"
+    ],
+    "less_common_ids": [
+      "diarrhea"
+    ],
+    "combination_sets": [
+      [
+        "intestinal_worms",
+        "abdominal_pain"
+      ],
+      [
+        "nausea",
+        "intestinal_worms",
+        "bloating"
+      ]
+    ]
+  },
+  "DIS-114": {
+    "characteristic_ids": [
+      "heat_stroke_symptoms"
+    ],
+    "common_ids": [
+      "vomiting",
+      "sweating",
+      "nausea",
+      "unilateral_headache",
+      "dizziness",
+      "heat_stroke_symptoms"
+    ],
+    "less_common_ids": [],
+    "combination_sets": [
+      [
+        "dizziness",
+        "unilateral_headache",
+        "heat_stroke_symptoms"
+      ],
+      [
+        "vomiting",
+        "nausea",
+        "heat_stroke_symptoms"
+      ]
+    ]
+  },
+  "DIS-115": {
+    "characteristic_ids": [],
+    "common_ids": [
+      "cloudy_vision"
+    ],
+    "less_common_ids": [],
+    "combination_sets": []
   }
 }

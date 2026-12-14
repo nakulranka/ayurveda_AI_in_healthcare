@@ -1,10 +1,11 @@
 /* ============================================================
-   ROUTER — Hash-based SPA routing
+   ROUTER — Hash-based SPA routing with smooth view transitions
    ============================================================ */
 
 const Router = {
   routes: {
     '/': 'home',
+    '/results': 'results',
     '/explore': 'explore',
     '/methodology': 'methodology',
     '/about': 'about',
@@ -20,26 +21,32 @@ const Router = {
   handleRoute() {
     const hash = window.location.hash.replace('#', '') || '/';
     const routeName = this.routes[hash] || 'home';
+    const navKeyActive = routeName === 'results' ? 'home' : routeName;
 
-    // Update navigation active state
+    // Highlight active nav item
     document.querySelectorAll('.nav-link').forEach(link => {
-      const navKey = link.dataset.nav;
-      link.classList.toggle('active', navKey === routeName);
+      link.classList.toggle('active', link.dataset.nav === navKeyActive);
     });
 
-    // Close mobile menu
-    const nav = document.querySelector('.header-nav');
+    // Close mobile drawer if open
+    const nav = document.getElementById('header-nav');
+    const backdrop = document.getElementById('nav-drawer-backdrop');
     const menuBtn = document.getElementById('mobile-menu-btn');
     if (nav) nav.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
 
-    // Render the page
     const main = document.getElementById('main-content');
     this.currentRoute = routeName;
 
     switch (routeName) {
-      case 'home':
-        Pages.renderHome(main);
+      case 'results':
+        if (window._lastResponse) {
+          Pages.renderResults(main, window._lastResponse);
+        } else {
+          window.location.hash = '#/';
+          return;
+        }
         break;
       case 'explore':
         Pages.renderExplore(main);
@@ -50,19 +57,19 @@ const Router = {
       case 'about':
         Pages.renderAbout(main);
         break;
+      case 'home':
       default:
         Pages.renderHome(main);
     }
 
-    // Scroll to top on page change
     window.scrollTo({ top: 0, behavior: 'auto' });
 
-    // Update document title
     const titles = {
-      home: 'AyurVidya — Evidence-Grounded Ayurvedic Knowledge Explorer',
-      explore: 'Explore Remedies — AyurVidya',
-      methodology: 'Sources & Methodology — AyurVidya',
-      about: 'About — AyurVidya',
+      home: 'Symptom Analyzer — AyurVidya',
+      results: 'Analysis Results — AyurVidya',
+      explore: 'Remedy Catalog — AyurVidya',
+      methodology: 'Methodology & Benchmarks — AyurVidya',
+      about: 'About & Safety — AyurVidya',
     };
     document.title = titles[routeName] || titles.home;
   },

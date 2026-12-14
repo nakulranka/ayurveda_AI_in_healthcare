@@ -36,8 +36,12 @@ class EmbeddingService:
             from transformers import AutoModel, AutoTokenizer
 
             logger.info("Loading embedding model %s via HuggingFace Transformers...", self.model_name)
-            self._tokenizer = AutoTokenizer.from_pretrained(self.model_name)
-            self._model = AutoModel.from_pretrained(self.model_name)
+            try:
+                self._tokenizer = AutoTokenizer.from_pretrained(self.model_name, local_files_only=True)
+                self._model = AutoModel.from_pretrained(self.model_name, local_files_only=True)
+            except Exception:
+                self._tokenizer = AutoTokenizer.from_pretrained(self.model_name)
+                self._model = AutoModel.from_pretrained(self.model_name)
             self._model.eval()
             self._initialized = True
             self._use_fallback = False

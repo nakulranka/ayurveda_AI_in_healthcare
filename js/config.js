@@ -9,18 +9,26 @@ const AppConfig = Object.freeze({
   APP_SUBTITLE: 'Evidence-Grounded Ayurvedic Knowledge Explorer',
 
   // Data mode: 'api' (live FastAPI backend) | 'mock' (standalone client demo)
-  // Switch to 'api' to connect directly to the running FastAPI backend on port 8000
   DATA_MODE: 'api',
 
   // API endpoints — connects directly to AyurVidya FastAPI backend
   API_BASE_URL: 'http://localhost:8000/api/v1',
+  HEALTH_URL: 'http://localhost:8000/health/detailed',
   API_ENDPOINTS: {
     submitSymptoms: '/symptoms/submit',
+    extractSymptoms: '/symptoms/extract',
+    getSuggestions: '/symptoms/suggestions',
+    listRecords: '/records',
     getResults: '/results/{requestId}',
     getRecord: '/records/{recordId}',
     getSafety: '/records/{recordId}/safety',
     getEvidence: '/records/{recordId}/sources',
+    getFormulations: '/records/{recordId}/formulations',
+    searchKeyword: '/search/keyword',
+    searchSemantic: '/search/semantic',
+    searchHybrid: '/search/hybrid',
     getMetrics: '/research/metrics',
+    getPipelineInfo: '/research/pipeline-info',
   },
 
   // Timeouts
@@ -28,11 +36,11 @@ const AppConfig = Object.freeze({
 
   // Feature flags
   FEATURES: {
-    ragExplanations: true,       // Grounded RAG synthesis connected
-    safetyValidation: true,      // Deterministic safety pre-check layer active
-    researchDashboard: true,     // Benchmark metrics active
-    symptomChips: true,          // Structured symptom suggestions
-    evidenceDetails: true,       // Expandable evidence panels
+    ragExplanations: true,
+    safetyValidation: true,
+    researchDashboard: true,
+    symptomChips: true,
+    evidenceDetails: true,
   },
 
   // Pipeline stages and their verified status

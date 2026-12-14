@@ -1,54 +1,65 @@
 /* ============================================================
-   APP — Application initialization
+   APP — Application initialization, mobile drawer & health badge
    ============================================================ */
 
-(function() {
+(function () {
   'use strict';
 
-  // ── Mobile Menu Toggle ──
   const menuBtn = document.getElementById('mobile-menu-btn');
-  const nav = document.querySelector('.header-nav');
+  const closeBtn = document.getElementById('mobile-close-btn');
+  const nav = document.getElementById('header-nav');
+  const backdrop = document.getElementById('nav-drawer-backdrop');
+
+  const setDrawerOpen = (open) => {
+    if (!nav) return;
+    nav.classList.toggle('open', open);
+    if (backdrop) backdrop.classList.toggle('open', open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    if (!open && menuBtn && document.activeElement && nav.contains(document.activeElement)) {
+      menuBtn.focus();
+    }
+  };
 
   if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = nav.classList.contains('open');
-      nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', !isOpen);
-    });
+    menuBtn.addEventListener('click', () => setDrawerOpen(!nav.classList.contains('open')));
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => setDrawerOpen(false));
+  }
+  if (backdrop) {
+    backdrop.addEventListener('click', () => setDrawerOpen(false));
   }
 
-  // ── Close mobile menu when clicking a nav link ──
   document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      if (nav) nav.classList.remove('open');
-      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', () => setDrawerOpen(false));
   });
 
-  // ── Close mobile menu on Escape key ──
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav && nav.classList.contains('open')) {
-      nav.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.focus();
+      setDrawerOpen(false);
     }
   });
 
-  // ── Log data mode ──
-  console.log(
-    `%c${AppConfig.APP_NAME} v${AppConfig.APP_VERSION}%c — Data mode: ${AppConfig.DATA_MODE}`,
-    'font-weight: bold; color: #245447;',
-    'color: inherit;'
-  );
+  // Check live backend status for header status pill
+  const updateHeaderStatus = async () => {
+    const pill = document.getElementById('system-status-pill');
+    if (!pill) return;
+    const label = pill.querySelector('.status-label');
+    const health = await AyurService.getHealthStatus();
+    pill.classList.remove('checking', 'online', 'offline', 'demo');
 
-  if (AppConfig.DATA_MODE === 'mock') {
-    console.log(
-      '%cRunning with demo data. Set AppConfig.DATA_MODE = "api" and configure API_BASE_URL to connect to the FastAPI backend.',
-      'color: #B76E52; font-style: italic;'
-    );
-  }
+    if (health.status === 'healthy') {
+      pill.classList.add('online');
+      if (label) label.textContent = 'Live API Ready';
+    } else if (health.status === 'demo') {
+      pill.classList.add('demo');
+      if (label) label.textContent = 'Demo Mode';
+    } else {
+      pill.classList.add('offline');
+      if (label) label.textContent = 'Offline Fallback';
+    }
+  };
 
-  // ── Initialize Router ──
+  updateHeaderStatus();
   Router.init();
-
 })();

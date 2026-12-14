@@ -1,0 +1,152 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.6in]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+% Earthy Ayurveda Color Palette
+\definecolor{ayurGreen}{HTML}{4A7C59}
+\definecolor{ayurGreenLight}{HTML}{EEF5F0}
+\definecolor{ayurSaffron}{HTML}{E07B1A}
+\definecolor{ayurSaffronLight}{HTML}{FDF6EA}
+\definecolor{ayurGold}{HTML}{C9971A}
+\definecolor{ayurBrown}{HTML}{3D2B1F}
+\definecolor{ayurMuted}{HTML}{7A5C3E}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+
+\begin{document}
+
+% Header Banner
+\begin{center}
+  {\LARGE\bfseries\color{ayurBrown} AyurVidya: System Methodology \& Results}\\[4pt]
+  {\small\color{ayurMuted} Step-by-Step Pipeline, Scoring Logic, Hybrid Retrieval, and Measured Accuracy}
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{8pt}
+
+\section*{1. End-to-End Pipeline Overview}
+When a user types their symptoms on the website, the FastAPI backend processes the request through five sequential stages (Figure~\ref{fig:pipeline}) before displaying differential diseases, doctor questions, and verified remedies.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+  node distance=0.22cm,
+  stepbox/.style={rectangle, rounded corners=3pt, draw=ayurGreen, fill=ayurGreenLight, text width=2.45cm, minimum height=1.25cm, align=center, font=\scriptsize, inner sep=3pt},
+  alertbox/.style={rectangle, rounded corners=3pt, draw=ayurSaffron, fill=ayurSaffronLight, text width=2.3cm, minimum height=1.25cm, align=center, font=\scriptsize\bfseries, inner sep=3pt},
+  arrow/.style={->, >=Stealth, semithick, draw=ayurBrown}
+]
+\node[stepbox] (s1) {\textbf{1. Normalize}\\118 concepts,\\664 Hinglish \&\\typo rules};
+\node[alertbox, right=of s1] (s2) {\textbf{2. Safety Gate}\\19 red flags +\\syndrome rules\\(stops herbs)};
+\node[stepbox, right=of s2] (s3) {\textbf{3. Differential}\\Weighted score\\over 115\\diseases};
+\node[stepbox, right=of s3] (s4) {\textbf{4. Hybrid RAG}\\BM25 + MiniLM\\FAISS vectors\\(RRF $k=60$)};
+\node[stepbox, right=of s4] (s5) {\textbf{5. Output}\\61 monographs,\\dosage check,\\citations};
+
+\draw[arrow] (s1) -- (s2);
+\draw[arrow] (s2) -- (s3);
+\draw[arrow] (s3) -- (s4);
+\draw[arrow] (s4) -- (s5);
+\end{tikzpicture}
+\caption{Five-stage processing pipeline executed for every symptom query in AyurVidya.}
+\label{fig:pipeline}
+\end{figure}
+
+\section*{2. Step-by-Step Working in Simple Terms}
+\begin{enumerate}[leftmargin=1.3em, itemsep=2.5pt]
+  \item \textbf{Symptom Normalization (\texttt{SymptomNormalizer}):} Cleans filler words, fixes common spelling mistakes (\textit{``diziness''} $\rightarrow$ \textit{dizziness}), translates Hinglish phrases (\textit{``choti mata''} $\rightarrow$ \textit{chickenpox blisters}, \textit{``piliya''} $\rightarrow$ \textit{jaundice}), and isolates negated phrases (\textit{``no fever''}, \textit{``without cough''}) so denied symptoms never increase a disease's score.
+  \item \textbf{Emergency Red-Flag Gate:} Checks for 19 urgent keywords (\textit{chest pain, difficulty breathing, unconscious, seizure, vomiting blood}) and \texttt{rules.yaml} triggers. If detected, remedy retrieval stops immediately and an emergency medical warning is shown.
+  \item \textbf{Weighted 115-Disease Differential Scoring (\texttt{DifferentialEngine}):} Each disease $d$ in our 26-field dataset (\texttt{DIS-001} to \texttt{DIS-115}) is scored using clinical importance weights rather than treating every symptom equally:
+  \begin{equation*}
+    S_d = 3.5\,N_{\text{characteristic}} + 2.0\,N_{\text{common}} + 0.8\,N_{\text{less\_common}} + 1.5\,N_{\text{keyword}} + 2.0\,N_{\text{combo}} - 3.0\,N_{\text{negated}}
+  \end{equation*}
+  The top 5 ranked diseases are returned alongside matched symptoms, distinguishing features, recommended medical lab tests, emergency warning signs, and doctor follow-up questions.
+  \item \textbf{Disease-Aware Hybrid Retrieval:} Using the top suspected disease and primary herb to guide the query, AyurVidya runs two searches in parallel across \textbf{61 curated monographs} stored in 14 SQLite tables:
+  (a)~\textbf{Okapi BM25} for exact botanical/Sanskrit keyword matches, and
+  (b)~\textbf{Semantic Search} using \texttt{sentence-transformers/all-MiniLM-L6-v2} (384-dimensional normalized vectors in FAISS \texttt{IndexFlatIP}, with an exact NumPy dot-product fallback if host security blocks native DLLs). Both rankings are combined via \textbf{Reciprocal Rank Fusion (RRF, $k=60$)}.
+  \item \textbf{Dosage Validation \& Grounded UI:} Flags missing or conflicting preparation quantities across sources instead of guessing numbers, and renders the results in a five-view Earthy Ayurveda web app (Workbench, Results, 61-Monograph Catalog, Live Retrieval Lab, and About).
+\end{enumerate}
+
+\section*{3. Evaluation Graphs and Measured Results}
+We validated both halves of the system: (a)~disease ranking accuracy across all 115 diseases (Figure~\ref{fig:diff_chart}), and (b)~botanical monograph retrieval quality comparing Keyword, Semantic, and Hybrid RRF (Figure~\ref{fig:ret_chart}). All \textbf{291 automated backend tests} pass.
+
+\begin{figure}[h!]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=7.0cm,
+  height=4.5cm,
+  bar width=11pt,
+  ymin=80, ymax=105,
+  ylabel={\footnotesize Accuracy (\%)},
+  xtick={0,1,2},
+  xticklabels={Top-1, Top-3, Top-5},
+  xticklabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize, draw=none},
+  nodes near coords,
+  nodes near coords style={font=\scriptsize},
+  axis lines*=left,
+  ymajorgrids=true,
+  major grid style={draw=black!10},
+  enlarge x limits=0.25
+]
+\addplot[fill=ayurGreen, draw=ayurBrown] coordinates {(0,96.5) (1,100.0) (2,100.0)};
+\addplot[fill=ayurGold, draw=ayurBrown] coordinates {(0,93.0) (1,99.1) (2,100.0)};
+\legend{Char.+Common ($n=115$), Typical Combo ($n=115$)}
+\end{axis}
+\end{tikzpicture}
+\caption{115-disease internal ranking accuracy.}
+\label{fig:diff_chart}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=7.0cm,
+  height=4.5cm,
+  bar width=8pt,
+  ymin=0, ymax=0.95,
+  ylabel={\footnotesize Score (0--1)},
+  xtick={0,1,2},
+  xticklabels={Precision@5, Recall@5, MRR},
+  xticklabel style={font=\footnotesize},
+  ylabel style={font=\footnotesize},
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\scriptsize, draw=none},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+  axis lines*=left,
+  ymajorgrids=true,
+  major grid style={draw=black!10},
+  enlarge x limits=0.25
+]
+\addplot[fill=ayurSaffronLight!80!ayurSaffron, draw=ayurBrown] coordinates {(0,0.400) (1,0.558) (2,0.783)};
+\addplot[fill=ayurGold, draw=ayurBrown] coordinates {(0,0.400) (1,0.550) (2,0.720)};
+\addplot[fill=ayurGreen, draw=ayurBrown] coordinates {(0,0.460) (1,0.642) (2,0.783)};
+\legend{BM25, FAISS, Hybrid RRF}
+\end{axis}
+\end{tikzpicture}
+\caption{Monograph retrieval benchmark ($k=5$).}
+\label{fig:ret_chart}
+\end{minipage}
+\end{figure}
+
+\textbf{Key Grounding Takeaways:} Across all retrieval modes, \textbf{Source Attribution Accuracy = 1.00}, \textbf{Quantity Fidelity = 1.00}, and \textbf{Unsupported Claim Rate = 0.00}. Note that the 115-disease diagnostic percentages reflect internal self-dataset testing; real clinical patient validation remains future work, and the tool is strictly for educational guidance under physician supervision.
+
+\end{document}
